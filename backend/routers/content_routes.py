@@ -108,38 +108,53 @@ def get_faq_hub():
             "category": "Ordering & Delivery",
             "questions": [
                 {
-                    "q": "How fast is SuShop express delivery?",
-                    "a": "For everyday essentials and fresh groceries in Dhaka metropolitan areas, our express doorstep delivery takes between 60 to 120 minutes!"
+                    "q": "What areas do you deliver to?",
+                    "a": "We deliver across Dhaka Metropolitan areas, Dhaka suburbs (Savar, Gazipur, Narayanganj), and major regional hubs including Chattogram, Sylhet, Rajshahi, Khulna, Barishal, Rangpur, Mymensingh, Cumilla, Bogura, and Cox's Bazar."
                 },
                 {
-                    "q": "What is the minimum order for free delivery?",
-                    "a": "Orders over ৳1,000 qualify for free standard doorstep delivery. Orders under this amount have a nominal delivery fee of ৳40 to ৳60."
+                    "q": "How can I place an order?",
+                    "a": "Add your groceries to the cart and proceed to Express Checkout using either your SuShop account or Guest Checkout."
                 },
                 {
-                    "q": "Can I track my courier live?",
-                    "a": "Yes! Every dispatched order is assigned a live courier tracking number and real-time link accessible in your Customer Portal."
+                    "q": "How much are the delivery charges?",
+                    "a": "Delivery is free on orders over ৳1,000. Standard delivery under ৳1,000 is ৳60."
+                },
+                {
+                    "q": "How long does delivery take?",
+                    "a": "Express delivery within Dhaka takes 60 to 120 minutes, standard same-day delivery completes within 6 hours, and regional deliveries typically arrive the next day."
+                },
+                {
+                    "q": "Can I modify or cancel my order?",
+                    "a": "Orders may be cancelled or adjusted free of charge prior to warehouse picking."
+                },
+                {
+                    "q": "How can I track my order?",
+                    "a": "Track live fulfillment stages and courier updates anytime inside the My Orders & Tracking section of your Customer Portal."
                 }
             ]
         },
         {
-            "category": "Payments & Refunds",
+            "category": "Payments, Quality & Returns",
             "questions": [
                 {
-                    "q": "Which payment methods are accepted?",
-                    "a": "We accept Cash on Delivery (COD), Mobile Financial Services (bKash, Nagad, Rocket), Visa/Mastercard/Amex debit and credit cards, and BNPL."
+                    "q": "What payment methods do you accept?",
+                    "a": "We accept Cash on Delivery (COD), bKash, Nagad, Rocket, Debit/Credit cards (Visa, Mastercard, Amex), and BNPL."
                 },
                 {
-                    "q": "How do returns and refunds work?",
-                    "a": "If you receive damaged, expired, or incorrect goods, you can submit an RMA return request within 7 days. Refunds are credited instantly or within 3 business days to your original payment method."
-                }
-            ]
-        },
-        {
-            "category": "Freshness & Product Integrity",
-            "questions": [
+                    "q": "What should I do if I receive a damaged or incorrect product?",
+                    "a": "Contact us via WhatsApp or phone, or submit an RMA return request in your Customer Portal within 7 days for doorstep pickup."
+                },
                 {
-                    "q": "How do you guarantee fresh produce?",
-                    "a": "Our fresh fruits and vegetables are sourced daily from certified organic farms, quality-checked in temperature-controlled warehouses before dispatch."
+                    "q": "Are the products fresh and authentic?",
+                    "a": "Fresh produce and dairy are sourced daily and kept in temperature-controlled storage, and packaged goods come from authorized brands."
+                },
+                {
+                    "q": "Can I return or exchange a product?",
+                    "a": "Eligible damaged, expired, or incorrect items can be returned within 7 days via your Customer Portal for a refund within 1-3 business days."
+                },
+                {
+                    "q": "How can I contact customer support?",
+                    "a": "Reach us 7 days a week (9:00 AM - 11:00 PM) at +880 9610-SUSHOP, support@sushop.com, or via WhatsApp."
                 }
             ]
         }

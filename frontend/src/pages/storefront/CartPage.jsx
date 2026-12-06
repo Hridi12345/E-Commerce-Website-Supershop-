@@ -37,8 +37,8 @@ export default function CartPage({ onNavigate }) {
         <div className="w-20 h-20 bg-emerald-50 text-emerald-600 rounded-lg mx-auto flex items-center justify-center mb-4">
           <ShoppingCart className="w-10 h-10" />
         </div>
-        <h2 className="text-2xl font-black text-slate-900 tracking-tight">Your Shopping Cart is Empty</h2>
-        <p className="text-xs text-slate-500 mt-2 max-w-sm mx-auto">
+        <h2 className="text-2xl font-black text-[#252B2A] tracking-tight">Your Shopping Cart is Empty</h2>
+        <p className="text-xs text-[#5F6967] mt-2 max-w-sm mx-auto">
           Explore our fresh groceries, organic produce, and daily household essentials delivered in minutes.
         </p>
         <button
@@ -57,8 +57,8 @@ export default function CartPage({ onNavigate }) {
       {/* Title & Free Shipping Indicator */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-slate-900 tracking-tight">Shopping Cart</h1>
-          <p className="text-xs text-slate-500 mt-0.5">Review your items and proceed to fast checkout</p>
+          <h1 className="text-2xl font-black text-[#252B2A] tracking-tight">Shopping Cart</h1>
+          <p className="text-xs text-[#858E8B] mt-0.5">Review your items and proceed to fast checkout</p>
         </div>
         <button
           onClick={() => onNavigate && onNavigate('products')}
@@ -92,7 +92,7 @@ export default function CartPage({ onNavigate }) {
         <div className="lg:col-span-2 space-y-3">
           <div className="bg-white rounded-lg border border-slate-200 shadow-xs overflow-hidden">
             <div className="p-4 border-b border-slate-100 flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-700">Items ({items.length})</span>
+              <span className="text-xs font-bold text-[#37413F]">Items ({items.length})</span>
               <button
                 onClick={clearCart}
                 className="text-[11px] font-bold text-rose-600 hover:text-rose-800 cursor-pointer"
@@ -107,12 +107,13 @@ export default function CartPage({ onNavigate }) {
                   <img
                     src={item.image || 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=80'}
                     alt={item.name}
-                    className="w-16 h-16 object-cover rounded-lg border border-slate-100 shrink-0 bg-slate-50"
+                    referrerPolicy="no-referrer"
+                    className="w-16 h-16 object-contain rounded-lg border border-slate-100 shrink-0 bg-white p-1"
                   />
                   <div className="flex-1 min-w-0">
-                    <h3 className="text-xs font-bold text-slate-900 truncate">{item.name}</h3>
+                    <h3 className="text-xs font-bold text-[#37413F] truncate">{item.name}</h3>
                     {item.variant_details && (
-                      <p className="text-[11px] text-slate-500 font-medium">{item.variant_details}</p>
+                      <p className="text-[11px] text-[#858E8B] font-medium">{item.variant_details}</p>
                     )}
                     <span className="text-xs font-black text-emerald-700 block mt-1">৳{item.price}</span>
                   </div>
@@ -121,14 +122,14 @@ export default function CartPage({ onNavigate }) {
                   <div className="flex items-center gap-2 border border-slate-200 bg-slate-50 rounded-lg px-2 py-1">
                     <button
                       onClick={() => updateQuantity(item.product_id, item.variant_id, item.quantity - 1)}
-                      className="text-slate-600 hover:text-slate-900 font-bold px-1.5 cursor-pointer text-xs"
+                      className="text-[#5F6967] hover:text-[#252B2A] font-bold px-1.5 cursor-pointer text-xs"
                     >
                       -
                     </button>
-                    <span className="text-xs font-black w-6 text-center text-slate-800">{item.quantity}</span>
+                    <span className="text-xs font-black w-6 text-center text-[#37413F]">{item.quantity}</span>
                     <button
                       onClick={() => updateQuantity(item.product_id, item.variant_id, item.quantity + 1)}
-                      className="text-slate-600 hover:text-slate-900 font-bold px-1.5 cursor-pointer text-xs"
+                      className="text-[#5F6967] hover:text-[#252B2A] font-bold px-1.5 cursor-pointer text-xs"
                     >
                       +
                     </button>
@@ -136,7 +137,7 @@ export default function CartPage({ onNavigate }) {
 
                   {/* Item Subtotal */}
                   <div className="text-right w-20 shrink-0">
-                    <span className="text-xs font-black text-slate-900 block">৳{(item.price * item.quantity).toFixed(2)}</span>
+                    <span className="text-xs font-black text-[#252B2A] block">৳{(item.price * item.quantity).toFixed(2)}</span>
                     <button
                       onClick={() => removeItem(item.product_id, item.variant_id)}
                       className="text-rose-500 hover:text-rose-700 text-[11px] mt-0.5 cursor-pointer"
@@ -154,18 +155,18 @@ export default function CartPage({ onNavigate }) {
         {/* Order Summary Sidebar */}
         <div className="space-y-4">
           <div className="bg-white rounded-lg border border-slate-200 p-5 shadow-xs space-y-4 text-xs font-semibold">
-            <h2 className="text-sm font-black text-slate-900 pb-2 border-b border-slate-100">Order Summary</h2>
+            <h2 className="text-sm font-black text-[#37413F] pb-2 border-b border-slate-100">Order Summary</h2>
 
             {/* Subtotal */}
-            <div className="flex justify-between text-slate-600">
+            <div className="flex justify-between text-[#5F6967]">
               <span>Item Subtotal</span>
-              <span className="font-bold text-slate-900">৳{subtotal.toFixed(2)}</span>
+              <span className="font-bold text-[#252B2A]">৳{subtotal.toFixed(2)}</span>
             </div>
 
             {/* Delivery Charge */}
-            <div className="flex justify-between text-slate-600">
+            <div className="flex justify-between text-[#5F6967]">
               <span>Delivery Fee</span>
-              <span className="font-bold text-slate-900">
+              <span className="font-bold text-[#252B2A]">
                 {shippingFee === 0 ? <span className="text-emerald-600 uppercase font-black text-[11px]">FREE</span> : `৳${shippingFee.toFixed(2)}`}
               </span>
             </div>
@@ -180,7 +181,7 @@ export default function CartPage({ onNavigate }) {
 
             {/* Total */}
             <div className="pt-3 border-t border-slate-100 flex justify-between items-center text-sm font-black">
-              <span className="text-slate-900">Estimated Total</span>
+              <span className="text-[#252B2A]">Estimated Total</span>
               <span className="text-lg text-emerald-700">৳{total.toFixed(2)}</span>
             </div>
 
@@ -206,12 +207,12 @@ export default function CartPage({ onNavigate }) {
                       placeholder="Promo / Coupon Code"
                       value={couponInput}
                       onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-                      className="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs uppercase font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                      className="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs uppercase font-bold text-[#252B2A] placeholder:text-[#9AA3A0] focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                     />
                     <button
                       type="submit"
                       disabled={applyingCoupon || !couponInput.trim()}
-                      className="bg-slate-800 hover:bg-slate-900 disabled:opacity-50 text-white font-bold px-3 py-2 rounded-lg text-xs cursor-pointer"
+                      className="bg-[#37413F] hover:bg-[#252B2A] disabled:opacity-50 text-white font-bold px-3 py-2 rounded-lg text-xs cursor-pointer"
                     >
                       {applyingCoupon ? '...' : 'Apply'}
                     </button>
@@ -236,7 +237,7 @@ export default function CartPage({ onNavigate }) {
           </div>
 
           {/* Trust Badges */}
-          <div className="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5 space-y-2 text-[11px] text-slate-500">
+          <div className="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5 space-y-2 text-[11px] text-[#858E8B]">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>Safe & Secure SSL Encrypted Checkout</span>

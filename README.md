@@ -5,7 +5,7 @@ A modern, enterprise-ready full-stack e-commerce web platform featuring both a c
 ---
 
 ## 🛠️ Tech Stack
-- **Backend**: Python 3.10+, FastAPI, SQLAlchemy, SQLite (with automatic MySQL fallback), JWT Authentication, Bcrypt, Pytest.
+- **Backend**: Python 3.10+, FastAPI, SQLAlchemy, SQLite (with automatic MySQL fallback), JWT Authentication, Bcrypt.
 - **Frontend**: React 18, Vite, Tailwind CSS, Lucide Icons, Context API.
 - **Database**: SQLite (`backend/supershop.db`, fully pre-seeded with products, categories, users, orders, and settings).
 
@@ -77,11 +77,3 @@ The database is **automatically created and seeded** with all demo accounts when
 | **Fulfillment Operator**| `operator@sushop.com` | `operator123` | Warehouse picking, packing, and dispatch with PII masking |
 | **Customer** | `customer@sushop.com` | `customer123` | Storefront browsing, cart, checkout, order history & live tracking |
 | **Wholesale / B2B** | `wholesale@sushop.com` | `wholesale123` | B2B bulk tiered volume pricing |
-
----
-
-## 🧪 Running Automated Tests
-```bash
-python -m pytest backend/test_api.py -v
-```
-All 10 unit and integration tests will verify the state machine, inventory reservation, coupon engine, PII masking, and analytics.

@@ -9,7 +9,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useWishlist } from '../../context/WishlistContext';
 import { api } from '../../api';
 
-export default function ProductDetailPage({ productSlug, onNavigate, onQuickView }) {
+export default function ProductDetailPage({ productSlug, onNavigate }) {
   const { addToCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
   const { user } = useAuth();
@@ -49,13 +49,13 @@ export default function ProductDetailPage({ productSlug, onNavigate, onQuickView
   }, [productSlug]);
 
   if (loading) {
-    return <div className="py-32 text-center text-slate-400 font-medium">Loading product presentation...</div>;
+    return <div className="py-32 text-center text-[#858E8B] font-medium">Loading product presentation...</div>;
   }
 
   if (!product) {
     return (
       <div className="max-w-3xl mx-auto py-20 px-4 text-center">
-        <h2 className="text-xl font-bold text-slate-800">Product Not Found</h2>
+        <h2 className="text-xl font-bold text-[#37413F]">Product Not Found</h2>
         <button onClick={() => onNavigate('plp')} className="mt-4 bg-emerald-600 text-white px-4 py-2 rounded-lg text-xs font-bold">
           Back to Catalog
         </button>
@@ -123,14 +123,14 @@ export default function ProductDetailPage({ productSlug, onNavigate, onQuickView
   return (
     <div className="max-w-7xl mx-auto px-4 py-6 space-y-12">
       {/* Dynamic Breadcrumbs */}
-      <nav className="flex items-center gap-1.5 text-xs text-slate-500">
+      <nav className="flex items-center gap-1.5 text-xs text-[#858E8B]">
         <span onClick={() => onNavigate('home')} className="hover:text-emerald-600 cursor-pointer">Home</span>
         <span>/</span>
         <span onClick={() => onNavigate('plp', { category_id: product.category_id })} className="hover:text-emerald-600 cursor-pointer">
           {product.category_name || 'Catalog'}
         </span>
         <span>/</span>
-        <span className="text-slate-800 font-semibold truncate max-w-xs">{product.name}</span>
+        <span className="text-[#37413F] font-semibold truncate max-w-xs">{product.name}</span>
       </nav>
 
       {/* Main PDP Section */}
@@ -142,7 +142,7 @@ export default function ProductDetailPage({ productSlug, onNavigate, onQuickView
             <button
               onClick={() => setActiveMediaTab('images')}
               className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                activeMediaTab === 'images' ? 'bg-emerald-600 text-white' : 'text-slate-600 hover:bg-slate-100'
+                activeMediaTab === 'images' ? 'bg-emerald-600 text-white' : 'text-[#5F6967] hover:bg-slate-100'
               }`}
             >
               Photo Gallery
@@ -151,7 +151,7 @@ export default function ProductDetailPage({ productSlug, onNavigate, onQuickView
               <button
                 onClick={() => setActiveMediaTab('360')}
                 className={`px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer ${
-                  activeMediaTab === '360' ? 'bg-emerald-600 text-white' : 'text-slate-600 hover:bg-slate-100'
+                  activeMediaTab === '360' ? 'bg-emerald-600 text-white' : 'text-[#5F6967] hover:bg-slate-100'
                 }`}
               >
                 <RotateCw className="w-3.5 h-3.5" /> 360° Interactive Viewer
@@ -161,7 +161,7 @@ export default function ProductDetailPage({ productSlug, onNavigate, onQuickView
               <button
                 onClick={() => setActiveMediaTab('video')}
                 className={`px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer ${
-                  activeMediaTab === 'video' ? 'bg-emerald-600 text-white' : 'text-slate-600 hover:bg-slate-100'
+                  activeMediaTab === 'video' ? 'bg-emerald-600 text-white' : 'text-[#5F6967] hover:bg-slate-100'
                 }`}
               >
                 <Play className="w-3.5 h-3.5" /> Video Embed
@@ -170,12 +170,13 @@ export default function ProductDetailPage({ productSlug, onNavigate, onQuickView
           </div>
 
           {/* Media Display Area */}
-          <div className="aspect-square rounded-lg bg-slate-100 border border-slate-200 overflow-hidden relative shadow-xs flex items-center justify-center">
+          <div className="aspect-square rounded-lg bg-white border border-slate-200 overflow-hidden relative shadow-xs flex items-center justify-center p-4">
             {activeMediaTab === 'images' && (
               <img
                 src={activeImage || product.images?.[0] || 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=700'}
                 alt={product.name}
-                className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-contain transition-transform duration-300 hover:scale-105"
               />
             )}
 
@@ -187,7 +188,7 @@ export default function ProductDetailPage({ productSlug, onNavigate, onQuickView
                   className="max-h-72 object-contain mb-4 transition-all"
                 />
                 <div className="w-full max-w-xs space-y-2">
-                  <div className="flex justify-between text-[11px] font-bold text-slate-500">
+                  <div className="flex justify-between text-[11px] font-bold text-[#5F6967]">
                     <span>Rotate View</span>
                     <span>{(degree360Index * 45) % 360}°</span>
                   </div>
@@ -199,7 +200,7 @@ export default function ProductDetailPage({ productSlug, onNavigate, onQuickView
                     onChange={(e) => setDegree360Index(parseInt(e.target.value))}
                     className="w-full accent-emerald-600 cursor-pointer"
                   />
-                  <p className="text-[10px] text-slate-400">Drag slider to rotate 360 degrees</p>
+                  <p className="text-[10px] text-[#858E8B]">Drag slider to rotate 360 degrees</p>
                 </div>
               </div>
             )}
@@ -243,21 +244,21 @@ export default function ProductDetailPage({ productSlug, onNavigate, onQuickView
                 {product.category_name}
               </span>
               {product.brand_name && (
-                <span className="text-[11px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full">
+                <span className="text-[11px] font-bold text-[#5F6967] bg-slate-100 px-2 py-0.5 rounded-full">
                   Brand: {product.brand_name}
                 </span>
               )}
             </div>
-            <h1 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight leading-snug">
+            <h1 className="text-2xl md:text-3xl font-black text-[#252B2A] tracking-tight leading-snug">
               {product.name}
             </h1>
-            <div className="flex items-center gap-3 mt-2 text-xs text-slate-500">
+            <div className="flex items-center gap-3 mt-2 text-xs text-[#858E8B]">
               <div className="flex text-amber-400">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className={`w-4 h-4 ${i < Math.floor(product.rating_avg) ? 'fill-amber-400' : 'text-slate-300'}`} />
                 ))}
               </div>
-              <span className="font-bold text-slate-800">{product.rating_avg}</span>
+              <span className="font-bold text-[#37413F]">{product.rating_avg}</span>
               <span>({product.reviews_count} verified reviews)</span>
               <span>•</span>
               <span className="font-mono">SKU: {currentSku}</span>
@@ -267,9 +268,9 @@ export default function ProductDetailPage({ productSlug, onNavigate, onQuickView
           {/* Price & B2B Tiered Breaks */}
           <div className="p-4 rounded-lg bg-slate-50 border border-slate-200/80 space-y-2">
             <div className="flex items-baseline gap-3">
-              <span className="text-3xl font-black text-slate-900">৳{currentPrice}</span>
+              <span className="text-3xl font-black text-[#252B2A]">৳{currentPrice}</span>
               {product.sale_price && (
-                <span className="text-base text-slate-400 line-through">৳{product.base_price}</span>
+                <span className="text-base text-[#858E8B] line-through">৳{product.base_price}</span>
               )}
               {product.is_flash_sale && (
                 <span className="text-xs bg-rose-600 text-white font-bold px-2 py-0.5 rounded-md">
@@ -281,7 +282,7 @@ export default function ProductDetailPage({ productSlug, onNavigate, onQuickView
             {/* Tiered B2B Quantity Breaks */}
             {product.tiered_b2b_pricing && product.tiered_b2b_pricing.length > 0 && (
               <div className="pt-2 border-t border-slate-200">
-                <span className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block mb-1">
+                <span className="text-[11px] font-bold text-[#37413F] uppercase tracking-wider block mb-1">
                   Tiered B2B Wholesale Quantity Breaks:
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -318,7 +319,7 @@ export default function ProductDetailPage({ productSlug, onNavigate, onQuickView
           {/* Dynamic SKU / Variant Pickers */}
           {product.variants && product.variants.length > 0 && (
             <div className="space-y-2">
-              <label className="text-xs font-bold text-slate-800 uppercase tracking-wide">
+              <label className="text-xs font-bold text-[#37413F] uppercase tracking-wide">
                 Available Variations / Pack Options:
               </label>
               <div className="flex flex-wrap gap-2">
@@ -329,7 +330,7 @@ export default function ProductDetailPage({ productSlug, onNavigate, onQuickView
                     className={`px-4 py-2 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
                       selectedVariant?.id === v.id
                         ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
-                        : 'bg-white text-slate-700 border-slate-200 hover:border-emerald-400'
+                        : 'bg-white text-[#5F6967] border-slate-200 hover:border-emerald-400'
                     }`}
                   >
                     {Object.values(v.attributes || {}).join(' / ')}
@@ -345,14 +346,14 @@ export default function ProductDetailPage({ productSlug, onNavigate, onQuickView
             <div className="flex items-center border border-slate-200 rounded-lg bg-slate-50">
               <button
                 onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                className="px-3.5 py-3 text-slate-600 hover:bg-slate-200 rounded-l-xl text-sm font-bold transition-colors cursor-pointer"
+                className="px-3.5 py-3 text-[#5F6967] hover:bg-slate-200 rounded-l-xl text-sm font-bold transition-colors cursor-pointer"
               >
                 -
               </button>
-              <span className="px-4 text-sm font-bold text-slate-900">{quantity}</span>
+              <span className="px-4 text-sm font-bold text-[#252B2A]">{quantity}</span>
               <button
                 onClick={() => setQuantity(quantity + 1)}
-                className="px-3.5 py-3 text-slate-600 hover:bg-slate-200 rounded-r-xl text-sm font-bold transition-colors cursor-pointer"
+                className="px-3.5 py-3 text-[#5F6967] hover:bg-slate-200 rounded-r-xl text-sm font-bold transition-colors cursor-pointer"
               >
                 +
               </button>
@@ -360,7 +361,7 @@ export default function ProductDetailPage({ productSlug, onNavigate, onQuickView
 
             <button
               onClick={handleAddToCart}
-              className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-lg shadow-sm transition-all flex items-center justify-center gap-2 text-sm cursor-pointer"
+              className="flex-1 bg-[#566E4E] hover:bg-[#465B3F] text-white font-bold py-3 px-6 rounded-lg shadow-sm transition-all flex items-center justify-center gap-2 text-sm cursor-pointer"
             >
               <ShoppingCart className="w-4 h-4" />
               <span>Add to Cart</span>
@@ -371,7 +372,7 @@ export default function ProductDetailPage({ productSlug, onNavigate, onQuickView
               className={`p-3 rounded-lg border transition-all cursor-pointer shadow-xs ${
                 isInWishlist(product.id)
                   ? 'bg-rose-50 border-rose-200 text-rose-600'
-                  : 'bg-white border-slate-200 text-slate-600 hover:text-rose-600 hover:bg-rose-50'
+                  : 'bg-white border-slate-200 text-[#5F6967] hover:text-rose-600 hover:bg-rose-50'
               }`}
               title={isInWishlist(product.id) ? "Remove from Wishlist" : "Add to Wishlist"}
             >
@@ -400,7 +401,7 @@ export default function ProductDetailPage({ productSlug, onNavigate, onQuickView
         <section className="bg-emerald-50/70 border border-emerald-200 rounded-lg p-6">
           <div className="flex items-center gap-2 mb-4">
             <Sparkles className="w-5 h-5 text-emerald-600" />
-            <h3 className="text-base font-black text-slate-900">Frequently Bought Together Bundle</h3>
+            <h3 className="text-base font-black text-[#37413F]">Frequently Bought Together Bundle</h3>
           </div>
 
           <div className="flex flex-wrap items-center gap-4">
@@ -412,7 +413,7 @@ export default function ProductDetailPage({ productSlug, onNavigate, onQuickView
                 className="w-14 h-14 rounded-lg object-cover"
               />
               <div>
-                <p className="text-xs font-bold text-slate-900 line-clamp-1">{product.name}</p>
+                <p className="text-xs font-bold text-[#37413F] line-clamp-1">{product.name}</p>
                 <p className="text-xs text-emerald-700 font-extrabold">৳{currentPrice}</p>
               </div>
             </div>
@@ -427,18 +428,18 @@ export default function ProductDetailPage({ productSlug, onNavigate, onQuickView
                 className="w-14 h-14 rounded-lg object-cover"
               />
               <div>
-                <p className="text-xs font-bold text-slate-900 line-clamp-1">{product.cross_sells[0].name}</p>
+                <p className="text-xs font-bold text-[#37413F] line-clamp-1">{product.cross_sells[0].name}</p>
                 <p className="text-xs text-emerald-700 font-extrabold">৳{product.cross_sells[0].sale_price || product.cross_sells[0].base_price}</p>
               </div>
             </div>
 
-            <span className="text-lg font-black text-slate-400">=</span>
+            <span className="text-lg font-black text-[#858E8B]">=</span>
 
             {/* Bundle Total & CTA */}
             <div className="ml-auto flex items-center gap-4">
               <div>
-                <span className="text-[10px] text-slate-500 block uppercase font-bold">Bundle Price (Save 5%)</span>
-                <span className="text-xl font-black text-slate-900">
+                <span className="text-[10px] text-[#858E8B] block uppercase font-bold">Bundle Price (Save 5%)</span>
+                <span className="text-xl font-black text-[#252B2A]">
                   ৳{Math.round((currentPrice + (product.cross_sells[0].sale_price || product.cross_sells[0].base_price)) * 0.95)}
                 </span>
               </div>
@@ -456,20 +457,20 @@ export default function ProductDetailPage({ productSlug, onNavigate, onQuickView
       {/* Description & Technical Specifications Table */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div className="md:col-span-2 space-y-4">
-          <h3 className="text-lg font-black text-slate-900">Product Overview & Features</h3>
+          <h3 className="text-lg font-black text-[#37413F]">Product Overview & Features</h3>
           <div
-            className="prose prose-sm text-slate-600 max-w-none text-xs leading-relaxed"
+            className="prose prose-sm text-[#5F6967] max-w-none text-xs leading-relaxed"
             dangerouslySetInnerHTML={{ __html: product.description || product.short_description || '<p>No description provided.</p>' }}
           />
         </div>
 
         <div>
-          <h3 className="text-lg font-black text-slate-900 mb-3">Technical Specifications</h3>
+          <h3 className="text-lg font-black text-[#37413F] mb-3">Technical Specifications</h3>
           <div className="bg-white rounded-lg border border-slate-200 overflow-hidden text-xs">
             {Object.entries(product.technical_specs || {}).map(([key, val], idx) => (
               <div key={key} className={`flex justify-between p-3 ${idx % 2 === 0 ? 'bg-slate-50' : 'bg-white'}`}>
-                <span className="font-semibold text-slate-600">{key}</span>
-                <span className="font-bold text-slate-900 text-right">{String(val)}</span>
+                <span className="font-semibold text-[#5F6967]">{key}</span>
+                <span className="font-bold text-[#37413F] text-right">{String(val)}</span>
               </div>
             ))}
           </div>
@@ -480,18 +481,18 @@ export default function ProductDetailPage({ productSlug, onNavigate, onQuickView
       <section className="space-y-6 pt-6 border-t border-slate-200">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h3 className="text-xl font-black text-slate-900">Customer Reviews & Ratings</h3>
-            <p className="text-xs text-slate-500">Real feedback from verified shoppers</p>
+            <h3 className="text-xl font-black text-[#37413F]">Customer Reviews & Ratings</h3>
+            <p className="text-xs text-[#858E8B]">Real feedback from verified shoppers</p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-3xl font-black text-slate-900">{product.rating_avg}</span>
+            <span className="text-3xl font-black text-[#252B2A]">{product.rating_avg}</span>
             <div className="text-amber-400">
               <div className="flex">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className={`w-4 h-4 ${i < Math.floor(product.rating_avg) ? 'fill-amber-400' : 'text-slate-300'}`} />
                 ))}
               </div>
-              <span className="text-[10px] text-slate-500 font-semibold">{product.reviews_count} Reviews</span>
+              <span className="text-[10px] text-[#858E8B] font-semibold">{product.reviews_count} Reviews</span>
             </div>
           </div>
         </div>
@@ -503,35 +504,35 @@ export default function ProductDetailPage({ productSlug, onNavigate, onQuickView
               <div key={r.id} className="bg-white p-4 rounded-lg border border-slate-200 space-y-2">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-slate-900">{r.customer_name}</span>
+                    <span className="text-xs font-bold text-[#37413F]">{r.customer_name}</span>
                     {r.verified_purchase && (
                       <span className="text-[10px] bg-emerald-50 text-emerald-700 px-1.5 py-0.2 rounded font-bold">
                         Verified Purchase
                       </span>
                     )}
                   </div>
-                  <span className="text-[10px] text-slate-400">{r.created_at.slice(0, 10)}</span>
+                  <span className="text-[10px] text-[#858E8B]">{r.created_at.slice(0, 10)}</span>
                 </div>
                 <div className="flex text-amber-400">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className={`w-3 h-3 ${i < r.rating ? 'fill-amber-400' : 'text-slate-300'}`} />
                   ))}
                 </div>
-                {r.title && <h4 className="text-xs font-bold text-slate-800">{r.title}</h4>}
-                <p className="text-xs text-slate-600 leading-relaxed">{r.comment}</p>
+                {r.title && <h4 className="text-xs font-bold text-[#37413F]">{r.title}</h4>}
+                <p className="text-xs text-[#5F6967] leading-relaxed">{r.comment}</p>
               </div>
             ))
           ) : (
-            <p className="text-xs text-slate-500 italic">No reviews yet. Be the first to share your experience!</p>
+            <p className="text-xs text-[#858E8B] italic">No reviews yet. Be the first to share your experience!</p>
           )}
         </div>
 
         {/* Add Review Form */}
         <div className="bg-slate-50 p-5 rounded-lg border border-slate-200 max-w-xl">
-          <h4 className="text-xs font-black uppercase tracking-wider text-slate-800 mb-2">Write a Review</h4>
+          <h4 className="text-xs font-black uppercase tracking-wider text-[#37413F] mb-2">Write a Review</h4>
           <form onSubmit={handleSubmitReview} className="space-y-3">
             <div className="flex items-center gap-2">
-              <span className="text-xs text-slate-600 font-semibold">Your Rating:</span>
+              <span className="text-xs text-[#5F6967] font-semibold">Your Rating:</span>
               <div className="flex gap-1 text-amber-400 cursor-pointer">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <Star
@@ -547,14 +548,14 @@ export default function ProductDetailPage({ productSlug, onNavigate, onQuickView
               placeholder="Headline / Summary (Optional)"
               value={reviewTitle}
               onChange={(e) => setReviewTitle(e.target.value)}
-              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs outline-none focus:border-emerald-500 font-medium"
+              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-[#252B2A] placeholder:text-[#9AA3A0] outline-none focus:border-emerald-500 font-medium"
             />
             <textarea
               placeholder="Write your detailed review about product freshness, packaging, or delivery..."
               value={reviewComment}
               onChange={(e) => setReviewComment(e.target.value)}
               rows={3}
-              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs outline-none focus:border-emerald-500 font-medium"
+              className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-[#252B2A] placeholder:text-[#9AA3A0] outline-none focus:border-emerald-500 font-medium"
             />
             <button
               type="submit"
@@ -568,19 +569,19 @@ export default function ProductDetailPage({ productSlug, onNavigate, onQuickView
 
         {/* Product Q&A */}
         <div className="pt-6 border-t border-slate-100">
-          <h3 className="text-lg font-black text-slate-900 mb-2">Questions & Answers</h3>
+          <h3 className="text-lg font-black text-[#37413F] mb-2">Questions & Answers</h3>
           <div className="space-y-3 mb-4">
             {product.qas && product.qas.length > 0 ? (
               product.qas.map((qa) => (
                 <div key={qa.id} className="bg-white p-3.5 rounded-lg border border-slate-200 text-xs space-y-1.5">
-                  <p className="font-bold text-slate-900">Q: {qa.question}</p>
-                  <p className="text-slate-600 pl-4 border-l-2 border-emerald-500">
-                    A: {qa.answer || <span className="italic text-slate-400">Awaiting answer from SuShop specialists.</span>}
+                  <p className="font-bold text-[#37413F]">Q: {qa.question}</p>
+                  <p className="text-[#5F6967] pl-4 border-l-2 border-emerald-500">
+                    A: {qa.answer || <span className="italic text-[#858E8B]">Awaiting answer from SuShop specialists.</span>}
                   </p>
                 </div>
               ))
             ) : (
-              <p className="text-xs text-slate-500 italic">Have a question about storage or ingredients? Ask below!</p>
+              <p className="text-xs text-[#858E8B] italic">Have a question about storage or ingredients? Ask below!</p>
             )}
           </div>
 
@@ -590,12 +591,12 @@ export default function ProductDetailPage({ productSlug, onNavigate, onQuickView
               placeholder="Ask a question about this product..."
               value={newQuestion}
               onChange={(e) => setNewQuestion(e.target.value)}
-              className="flex-1 bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs outline-none focus:border-emerald-500 font-medium"
+              className="flex-1 bg-white border border-slate-200 rounded-lg px-3 py-2 text-xs text-[#252B2A] placeholder:text-[#9AA3A0] outline-none focus:border-emerald-500 font-medium"
             />
             <button
               type="submit"
               disabled={submittingQA || !newQuestion.trim()}
-              className="bg-slate-800 hover:bg-slate-900 disabled:opacity-50 text-white text-xs font-bold px-4 py-2 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5"
+              className="bg-[#37413F] hover:bg-[#252B2A] disabled:opacity-50 text-white text-xs font-bold px-4 py-2 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5"
             >
               <Send className="w-3.5 h-3.5" /> Ask
             </button>
@@ -606,21 +607,22 @@ export default function ProductDetailPage({ productSlug, onNavigate, onQuickView
       {/* Upsell Engine: Related Products */}
       {product.upsells && product.upsells.length > 0 && (
         <section className="pt-8 border-t border-slate-200">
-          <h3 className="text-lg font-black text-slate-900 mb-4">You May Also Like</h3>
+          <h3 className="text-lg font-black text-[#37413F] mb-4">You May Also Like</h3>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {product.upsells.map((u) => (
               <div
                 key={u.id}
                 onClick={() => onNavigate('pdp', { slug: u.slug })}
-                className="bg-white p-3 rounded-lg border border-slate-200 hover:border-emerald-400 transition-all cursor-pointer group"
+                className="bg-[#C1C8B3] p-3 rounded-lg border border-[#ADB59E] hover:border-emerald-700 transition-all cursor-pointer group"
               >
                 <img
                   src={u.image || 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=200'}
                   alt={u.name}
-                  className="w-full aspect-square rounded-lg object-cover mb-2 group-hover:scale-105 transition-transform"
+                  referrerPolicy="no-referrer"
+                  className="w-full aspect-square rounded-lg bg-white p-1.5 object-contain mb-2 group-hover:scale-105 transition-transform"
                 />
-                <h4 className="text-xs font-bold text-slate-900 line-clamp-1 group-hover:text-emerald-700">{u.name}</h4>
-                <p className="text-xs font-black text-slate-900 mt-1">৳{u.sale_price || u.base_price}</p>
+                <h4 className="text-xs font-bold text-[#252B2A] line-clamp-1 group-hover:text-emerald-900">{u.name}</h4>
+                <p className="text-xs font-black text-[#252B2A] mt-1">৳{u.sale_price || u.base_price}</p>
               </div>
             ))}
           </div>

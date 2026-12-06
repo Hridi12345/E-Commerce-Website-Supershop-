@@ -5,7 +5,6 @@ import { WishlistProvider } from './context/WishlistContext';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import MiniCartDrawer from './components/MiniCartDrawer';
-import QuickViewModal from './components/QuickViewModal';
 
 import HomePage from './pages/storefront/HomePage';
 import ProductListingPage from './pages/storefront/ProductListingPage';
@@ -53,17 +52,21 @@ function parseRoute(pathname) {
     const slug = pathname.replace('/products/', '').split('/')[0];
     return { portal: 'storefront', page: 'pdp', slug };
   }
-  if (pathname === '/my-account' || pathname === '/my-account/') {
+  const PORTAL_TABS = new Set([
+    'overview', 'orders', 'profile', 'addresses',
+    'wishlist', 'reviews', 'coupons', 'tickets', 'privacy'
+  ]);
+  const cleanPortalPath = pathname.replace(/\/+$/, '');
+  if (cleanPortalPath === '/my-account') {
     return { portal: 'storefront', page: 'portal', tab: 'overview' };
   }
-  if (pathname === '/my-account/orders' || pathname === '/my-account/orders/') {
-    return { portal: 'storefront', page: 'portal', tab: 'orders' };
-  }
-  if (pathname === '/my-account/profile' || pathname === '/my-account/profile/') {
-    return { portal: 'storefront', page: 'portal', tab: 'profile' };
-  }
-  if (pathname === '/my-account/wishlist' || pathname === '/my-account/wishlist/') {
-    return { portal: 'storefront', page: 'portal', tab: 'wishlist' };
+  if (cleanPortalPath.startsWith('/my-account/')) {
+    const subTab = cleanPortalPath.replace('/my-account/', '').split('/')[0];
+    const mappedTab = (subTab === 'support' || subTab === 'support-tickets') ? 'tickets' : subTab;
+    if (PORTAL_TABS.has(mappedTab)) {
+      return { portal: 'storefront', page: 'portal', tab: mappedTab };
+    }
+    return { portal: 'storefront', page: 'portal', tab: 'overview' };
   }
   if (pathname === '/store-locator' || pathname === '/store-locator/') {
     return { portal: 'storefront', page: 'locator' };
@@ -83,7 +86,6 @@ function MainApp() {
   const { user, isStaff, adminUser, adminLogout, logout } = useAuth();
   const [currentRoute, setCurrentRoute] = useState(() => parseRoute(window.location.pathname));
   const [routeParams, setRouteParams] = useState({});
-  const [quickViewSlug, setQuickViewSlug] = useState(null);
 
   // Sync with browser URL navigation (popstate)
   useEffect(() => {
@@ -239,7 +241,7 @@ function MainApp() {
   const isAuthPage = currentRoute.page === 'login' || currentRoute.page === 'register';
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col font-sans w-full">
+    <div className="min-h-screen bg-[#FAF6EE] flex flex-col font-sans w-full">
       {!isAuthPage && (
         <Header
           onNavigate={navigateTo}
@@ -252,7 +254,6 @@ function MainApp() {
         {currentRoute.page === 'home' && (
           <HomePage
             onNavigate={navigateTo}
-            onQuickView={(slug) => setQuickViewSlug(slug)}
           />
         )}
 
@@ -275,7 +276,6 @@ function MainApp() {
             key={JSON.stringify(routeParams)}
             initialParams={routeParams}
             onNavigate={navigateTo}
-            onQuickView={(slug) => setQuickViewSlug(slug)}
           />
         )}
 
@@ -284,7 +284,6 @@ function MainApp() {
             key={currentRoute.slug || routeParams.slug}
             productSlug={currentRoute.slug || routeParams.slug}
             onNavigate={navigateTo}
-            onQuickView={(slug) => setQuickViewSlug(slug)}
           />
         )}
 
@@ -312,7 +311,10 @@ function MainApp() {
         )}
 
         {currentRoute.page === 'page' && (
-          <ContentPageView slug={currentRoute.slug || routeParams.slug || 'terms-of-service'} />
+          <ContentPageView
+            slug={currentRoute.slug || routeParams.slug || 'terms-of-service'}
+            onNavigate={navigateTo}
+          />
         )}
       </main>
 
@@ -320,15 +322,6 @@ function MainApp() {
 
       {/* Mini-Cart Drawer */}
       <MiniCartDrawer onNavigate={navigateTo} />
-
-      {/* Quick-View Modal */}
-      {quickViewSlug && (
-        <QuickViewModal
-          productSlug={quickViewSlug}
-          onClose={() => setQuickViewSlug(null)}
-          onNavigate={navigateTo}
-        />
-      )}
     </div>
   );
 }

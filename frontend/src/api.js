@@ -122,6 +122,7 @@ export const api = {
   transitionOrderStatus: (orderNumber, status, notes) => apiRequest(`/orders/${orderNumber}/transition`, { method: 'POST', body: JSON.stringify({ status, notes }) }),
   generateBulkDispatch: (orderNumbers, docType) => apiRequest('/orders/bulk-dispatch-documents', { method: 'POST', body: JSON.stringify({ order_numbers: orderNumbers, doc_type: docType }) }),
   requestRMA: (data) => apiRequest('/orders/rma/request', { method: 'POST', body: JSON.stringify(data) }),
+  cancelCustomerOrder: (orderNumber, reason) => apiRequest(`/orders/${orderNumber}/cancel`, { method: 'POST', body: JSON.stringify({ reason }) }),
   getRMARequests: () => apiRequest('/orders/rma/requests'),
   triggerRefund: (rmaId, data) => apiRequest(`/orders/rma/${rmaId}/trigger-refund`, { method: 'POST', body: JSON.stringify(data) }),
 
@@ -157,6 +158,8 @@ export const api = {
   updateSavedAddress: (addressId, data) => apiRequest(`/customers/portal/addresses/${addressId}`, { method: 'PUT', body: JSON.stringify(data) }),
   deleteSavedAddress: (addressId) => apiRequest(`/customers/portal/addresses/${addressId}`, { method: 'DELETE' }),
   getMyReviews: () => apiRequest('/customers/portal/reviews'),
+  updateMyReview: (reviewId, data) => apiRequest(`/customers/portal/reviews/${reviewId}`, { method: 'PUT', body: JSON.stringify(data) }),
+  deleteMyReview: (reviewId) => apiRequest(`/customers/portal/reviews/${reviewId}`, { method: 'DELETE' }),
   getAvailableCoupons: () => apiRequest('/customers/portal/coupons'),
   getWishlist: () => apiRequest('/customers/portal/wishlist'),
   toggleWishlist: (productId) => apiRequest(`/customers/portal/wishlist/${productId}`, { method: 'POST' }),

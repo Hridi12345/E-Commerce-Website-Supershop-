@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ShoppingBag, Lock, Mail, User, Phone, ArrowLeft, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Lock, Mail, User, Phone, ArrowLeft, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
 export default function CustomerAuthPage({ initialMode = 'login', onNavigate }) {
@@ -47,25 +47,24 @@ export default function CustomerAuthPage({ initialMode = 'login', onNavigate }) 
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 py-10 px-4 flex flex-col items-center justify-center">
+    <div className="min-h-screen bg-[#FAF6EE] py-10 px-4 flex flex-col items-center justify-center">
       {/* Return to Home Link */}
       <button
         onClick={() => onNavigate && onNavigate('home')}
-        className="mb-6 flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-emerald-700 transition-colors cursor-pointer"
+        className="mb-6 flex items-center gap-1.5 text-xs font-semibold text-[#858E8B] hover:text-emerald-700 transition-colors cursor-pointer"
       >
         <ArrowLeft className="w-4 h-4" /> Return to Storefront
       </button>
 
       <div className="max-w-md w-full">
-        {/* Brand Header - Clean without dummy text */}
+        {/* Official Brand Logo */}
         <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-emerald-600 text-white shadow-sm mb-3">
-            <ShoppingBag className="w-6 h-6" />
-          </div>
-          <h1 className="text-2xl font-black text-slate-900 tracking-tight">
-            Su<span className="text-emerald-600">Shop</span>
-          </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <img
+            src="/images/sushop-logo.png"
+            alt="SuShop — Everyday Essentials"
+            className="h-20 sm:h-24 w-auto mx-auto object-contain mb-2"
+          />
+          <p className="text-xs text-[#858E8B] mt-1">
             {mode === 'login' ? 'Sign in to access your orders, cart and wishlist' : 'Create an account to start shopping'}
           </p>
         </div>
@@ -77,7 +76,7 @@ export default function CustomerAuthPage({ initialMode = 'login', onNavigate }) 
             <button
               type="button"
               onClick={() => { setMode('login'); setError(''); setSuccessMsg(''); }}
-              className={`flex-1 py-2 rounded transition-all cursor-pointer ${mode === 'login' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+              className={`flex-1 py-2 rounded transition-all cursor-pointer ${mode === 'login' ? 'bg-white text-[#252B2A] shadow-xs' : 'text-[#858E8B] hover:text-[#37413F]'
                 }`}
             >
               Sign In
@@ -85,7 +84,7 @@ export default function CustomerAuthPage({ initialMode = 'login', onNavigate }) 
             <button
               type="button"
               onClick={() => { setMode('register'); setError(''); setSuccessMsg(''); }}
-              className={`flex-1 py-2 rounded transition-all cursor-pointer ${mode === 'register' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+              className={`flex-1 py-2 rounded transition-all cursor-pointer ${mode === 'register' ? 'bg-white text-[#252B2A] shadow-xs' : 'text-[#858E8B] hover:text-[#37413F]'
                 }`}
             >
               Register
@@ -110,63 +109,63 @@ export default function CustomerAuthPage({ initialMode = 'login', onNavigate }) 
           <form onSubmit={handleSubmit} className="space-y-4 text-xs font-semibold">
             {mode === 'register' && (
               <div>
-                <label className="block text-slate-700 font-bold mb-1">Full Name</label>
+                <label className="block text-[#37413F] font-bold mb-1">Full Name</label>
                 <div className="relative">
-                  <User className="w-4 h-4 absolute left-3 top-2.5 text-slate-400" />
+                  <User className="w-4 h-4 absolute left-3 top-2.5 text-[#858E8B]" />
                   <input
                     type="text"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Tahmid Rahman"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-md pl-9 pr-3 py-2 text-slate-900 focus:outline-none focus:border-emerald-600"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-md pl-9 pr-3 py-2 text-[#252B2A] placeholder:text-[#9AA3A0] focus:outline-none focus:border-emerald-600"
                   />
                 </div>
               </div>
             )}
 
             <div>
-              <label className="block text-slate-700 font-bold mb-1">Email Address</label>
+              <label className="block text-[#37413F] font-bold mb-1">Email Address</label>
               <div className="relative">
-                <Mail className="w-4 h-4 absolute left-3 top-2.5 text-slate-400" />
+                <Mail className="w-4 h-4 absolute left-3 top-2.5 text-[#858E8B]" />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="youremail@example.com"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-md pl-9 pr-3 py-2 text-slate-900 focus:outline-none focus:border-emerald-600"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-md pl-9 pr-3 py-2 text-[#252B2A] placeholder:text-[#9AA3A0] focus:outline-none focus:border-emerald-600"
                 />
               </div>
             </div>
 
             {mode === 'register' && (
               <div>
-                <label className="block text-slate-700 font-bold mb-1">Phone Number (Optional)</label>
+                <label className="block text-[#37413F] font-bold mb-1">Phone Number (Optional)</label>
                 <div className="relative">
-                  <Phone className="w-4 h-4 absolute left-3 top-2.5 text-slate-400" />
+                  <Phone className="w-4 h-4 absolute left-3 top-2.5 text-[#858E8B]" />
                   <input
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+8801XXXXXXXXX"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-md pl-9 pr-3 py-2 text-slate-900 focus:outline-none focus:border-emerald-600"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-md pl-9 pr-3 py-2 text-[#252B2A] placeholder:text-[#9AA3A0] focus:outline-none focus:border-emerald-600"
                   />
                 </div>
               </div>
             )}
 
             <div>
-              <label className="block text-slate-700 font-bold mb-1">Password</label>
+              <label className="block text-[#37413F] font-bold mb-1">Password</label>
               <div className="relative">
-                <Lock className="w-4 h-4 absolute left-3 top-2.5 text-slate-400" />
+                <Lock className="w-4 h-4 absolute left-3 top-2.5 text-[#858E8B]" />
                 <input
                   type="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full bg-slate-50 border border-slate-200 rounded-md pl-9 pr-3 py-2 text-slate-900 focus:outline-none focus:border-emerald-600"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-md pl-9 pr-3 py-2 text-[#252B2A] placeholder:text-[#9AA3A0] focus:outline-none focus:border-emerald-600"
                 />
               </div>
             </div>

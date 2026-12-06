@@ -49,8 +49,8 @@ export default function CheckoutPage({ onNavigate }) {
     return (
       <div className="max-w-md mx-auto py-24 px-4 text-center">
         <ShoppingBag className="w-16 h-16 text-slate-300 mx-auto mb-3" />
-        <h2 className="text-lg font-bold text-slate-800">Your basket is empty</h2>
-        <p className="text-xs text-slate-500 mt-1">Please add everyday items to checkout.</p>
+        <h2 className="text-lg font-bold text-[#37413F]">Your basket is empty</h2>
+        <p className="text-xs text-[#858E8B] mt-1">Please add everyday items to checkout.</p>
         <button
           onClick={() => onNavigate('plp')}
           className="mt-4 bg-emerald-600 text-white text-xs font-bold px-5 py-2.5 rounded-lg cursor-pointer"
@@ -120,28 +120,28 @@ export default function CheckoutPage({ onNavigate }) {
             <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
               Order Confirmed
             </span>
-            <h2 className="text-2xl font-black text-slate-900 mt-2">Thank You For Your Order!</h2>
-            <p className="text-xs text-slate-500 mt-1">
+            <h2 className="text-2xl font-black text-[#252B2A] mt-2">Thank You For Your Order!</h2>
+            <p className="text-xs text-[#5F6967] mt-1">
               Your order has been allocated and routed to our nearest Banani distribution hub.
             </p>
           </div>
 
           <div className="bg-slate-50 rounded-lg p-4 text-xs text-left space-y-2 border border-slate-200">
             <div className="flex justify-between font-bold">
-              <span className="text-slate-500">Order Number:</span>
-              <span className="text-slate-900 font-mono text-sm">{orderSuccess.order_number}</span>
+              <span className="text-[#858E8B]">Order Number:</span>
+              <span className="text-[#252B2A] font-mono text-sm">{orderSuccess.order_number}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500">Initial Status:</span>
+              <span className="text-[#858E8B]">Initial Status:</span>
               <span className="font-bold text-emerald-700 capitalize">{orderSuccess.status.replace('_', ' ')}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500">Total Billed:</span>
-              <span className="font-black text-slate-900">৳{orderSuccess.total_amount}</span>
+              <span className="text-[#858E8B]">Total Billed:</span>
+              <span className="font-black text-[#252B2A]">৳{orderSuccess.total_amount}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500">Tracking Code:</span>
-              <span className="font-mono text-slate-800">{orderSuccess.tracking_number}</span>
+              <span className="text-[#858E8B]">Tracking Code:</span>
+              <span className="font-mono text-[#37413F]">{orderSuccess.tracking_number}</span>
             </div>
           </div>
 
@@ -154,7 +154,7 @@ export default function CheckoutPage({ onNavigate }) {
             </button>
             <button
               onClick={() => onNavigate('home')}
-              className="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3 px-5 rounded-lg text-xs transition-colors cursor-pointer"
+              className="bg-slate-100 hover:bg-slate-200 text-[#37413F] font-bold py-3 px-5 rounded-lg text-xs transition-colors cursor-pointer"
             >
               Back to Home
             </button>
@@ -165,10 +165,10 @@ export default function CheckoutPage({ onNavigate }) {
           {/* Checkout Steps Form */}
           <form onSubmit={handlePlaceOrder} className="lg:col-span-7 space-y-6">
             <div className="flex items-center justify-between">
-              <h1 className="text-2xl font-black text-slate-900 tracking-tight">Express Checkout</h1>
+              <h1 className="text-2xl font-black text-[#252B2A] tracking-tight">Express Checkout</h1>
               {!user && (
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="text-slate-500">Checkout Mode:</span>
+                  <span className="text-[#858E8B]">Checkout Mode:</span>
                   <button
                     type="button"
                     onClick={() => setIsGuest(!isGuest)}
@@ -189,42 +189,42 @@ export default function CheckoutPage({ onNavigate }) {
 
             {/* 1. Contact Information */}
             <div className="bg-white p-5 rounded-lg border border-slate-200 space-y-3">
-              <h3 className="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-2">
+              <h3 className="text-xs font-black uppercase tracking-wider text-[#37413F] flex items-center gap-2">
                 <span className="w-5 h-5 rounded-full bg-emerald-600 text-white text-[10px] flex items-center justify-center font-bold">1</span>
                 Contact Information
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div>
-                  <label className="block text-slate-600 font-bold mb-1">Full Name</label>
+                  <label className="block text-[#37413F] font-bold mb-1">Full Name</label>
                   <input
                     type="text"
                     required
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="e.g. Tahmid Rahman"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 outline-none focus:border-emerald-500 font-medium"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-[#252B2A] placeholder:text-[#9AA3A0] outline-none focus:border-emerald-500 font-medium"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-600 font-bold mb-1">Phone Number (For Driver)</label>
+                  <label className="block text-[#37413F] font-bold mb-1">Phone Number (For Driver)</label>
                   <input
                     type="tel"
                     required
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
                     placeholder="+8801XXXXXXXXX"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 outline-none focus:border-emerald-500 font-medium"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-[#252B2A] placeholder:text-[#9AA3A0] outline-none focus:border-emerald-500 font-medium"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-slate-600 font-bold mb-1">Email Address (Order Confirmation)</label>
+                  <label className="block text-[#37413F] font-bold mb-1">Email Address (Order Confirmation)</label>
                   <input
                     type="email"
                     required
                     value={customerEmail}
                     onChange={(e) => setCustomerEmail(e.target.value)}
                     placeholder="tahmid@example.com"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 outline-none focus:border-emerald-500 font-medium"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-[#252B2A] placeholder:text-[#9AA3A0] outline-none focus:border-emerald-500 font-medium"
                   />
                 </div>
               </div>
@@ -233,7 +233,7 @@ export default function CheckoutPage({ onNavigate }) {
             {/* 2. Shipping Address & Location */}
             <div className="bg-white p-5 rounded-lg border border-slate-200 space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-2">
+                <h3 className="text-xs font-black uppercase tracking-wider text-[#37413F] flex items-center gap-2">
                   <span className="w-5 h-5 rounded-full bg-emerald-600 text-white text-[10px] flex items-center justify-center font-bold">2</span>
                   Delivery Address (Express 60-120 Min Fleet)
                 </h3>
@@ -256,7 +256,7 @@ export default function CheckoutPage({ onNavigate }) {
                         className={`px-3 py-1.5 rounded-lg border text-left cursor-pointer transition-all ${
                           (building === addr.building && street === addr.street && city === addr.city)
                             ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs font-bold'
-                            : 'bg-white text-slate-700 border-slate-200 hover:border-emerald-300'
+                            : 'bg-white text-[#5F6967] border-slate-200 hover:border-emerald-300'
                         }`}
                       >
                         <span className="font-bold block text-[11px]">{addr.full_name || addr.address_type}</span>
@@ -272,7 +272,7 @@ export default function CheckoutPage({ onNavigate }) {
               <div className="space-y-3 text-xs">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-slate-700 font-bold mb-1 flex items-center gap-1">
+                    <label className="block text-[#37413F] font-bold mb-1 flex items-center gap-1">
                       <Building2 className="w-3.5 h-3.5 text-emerald-600" /> Building / House / Flat
                     </label>
                     <input
@@ -281,11 +281,11 @@ export default function CheckoutPage({ onNavigate }) {
                       value={building}
                       onChange={(e) => setBuilding(e.target.value)}
                       placeholder="e.g. Flat 4B, Shanto Nibash, Holding 15"
-                      className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 outline-none focus:border-emerald-500 font-medium"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-[#252B2A] placeholder:text-[#9AA3A0] outline-none focus:border-emerald-500 font-medium"
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-700 font-bold mb-1 flex items-center gap-1">
+                    <label className="block text-[#37413F] font-bold mb-1 flex items-center gap-1">
                       <MapPin className="w-3.5 h-3.5 text-emerald-600" /> Road / Street / Block
                     </label>
                     <input
@@ -294,19 +294,19 @@ export default function CheckoutPage({ onNavigate }) {
                       value={street}
                       onChange={(e) => setStreet(e.target.value)}
                       placeholder="e.g. Road 11, Block D"
-                      className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 outline-none focus:border-emerald-500 font-medium"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-[#252B2A] placeholder:text-[#9AA3A0] outline-none focus:border-emerald-500 font-medium"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-slate-700 font-bold mb-1">City / Area / Neighborhood</label>
+                    <label className="block text-[#37413F] font-bold mb-1">City / Area / Neighborhood</label>
                     <select
                       required
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 outline-none focus:border-emerald-500 font-bold text-slate-800"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 outline-none focus:border-emerald-500 font-bold text-[#252B2A]"
                     >
                       <option value="" disabled>-- Select City / Area from Bangladesh --</option>
                       {BANGLADESH_CITIES.map((c) => (
@@ -315,24 +315,24 @@ export default function CheckoutPage({ onNavigate }) {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-slate-700 font-bold mb-1">Country</label>
+                    <label className="block text-[#37413F] font-bold mb-1">Country</label>
                     <input
                       type="text"
                       disabled
                       value="Bangladesh"
-                      className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-slate-500 font-semibold"
+                      className="w-full bg-slate-100 border border-slate-200 rounded-lg p-2.5 text-[#858E8B] font-semibold"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-slate-600 font-bold mb-1">Delivery Notes (Optional)</label>
+                  <label className="block text-[#37413F] font-bold mb-1">Delivery Notes (Optional)</label>
                   <input
                     type="text"
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="e.g. Please call when arriving at gate"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 outline-none focus:border-emerald-500 font-medium placeholder:text-slate-400 placeholder:italic"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-[#252B2A] outline-none focus:border-emerald-500 font-medium placeholder:text-[#9AA3A0] placeholder:italic"
                   />
                 </div>
               </div>
@@ -340,7 +340,7 @@ export default function CheckoutPage({ onNavigate }) {
 
             {/* 3. Payment Gateway Options */}
             <div className="bg-white p-5 rounded-lg border border-slate-200 space-y-3">
-              <h3 className="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-2">
+              <h3 className="text-xs font-black uppercase tracking-wider text-[#37413F] flex items-center gap-2">
                 <span className="w-5 h-5 rounded-full bg-emerald-600 text-white text-[10px] flex items-center justify-center font-bold">3</span>
                 Select Payment Gateway
               </h3>
@@ -371,7 +371,7 @@ export default function CheckoutPage({ onNavigate }) {
                     <div className="flex-1 text-xs">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-slate-900">{gateway.name}</span>
+                          <span className="font-bold text-[#37413F]">{gateway.name}</span>
                           {gateway.logo && (
                             <img src={gateway.logo} alt={gateway.name} className="h-4 w-auto object-contain" />
                           )}
@@ -380,7 +380,7 @@ export default function CheckoutPage({ onNavigate }) {
                           {gateway.badge}
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-500 mt-0.5">{gateway.desc}</p>
+                      <p className="text-[11px] text-[#858E8B] mt-0.5">{gateway.desc}</p>
                     </div>
                   </label>
                 ))}
@@ -400,7 +400,7 @@ export default function CheckoutPage({ onNavigate }) {
           {/* Order Summary Breakdown Sidebar */}
           <div className="lg:col-span-5 space-y-4">
             <div className="bg-white p-5 rounded-lg border border-slate-200 shadow-xs space-y-4 sticky top-24">
-              <h3 className="text-xs font-black uppercase tracking-wider text-slate-900">
+              <h3 className="text-xs font-black uppercase tracking-wider text-[#37413F]">
                 Order Summary Breakdown ({items.length} items)
               </h3>
 
@@ -408,22 +408,22 @@ export default function CheckoutPage({ onNavigate }) {
                 {items.map((item) => (
                   <div key={`${item.product_id}-${item.variant_id}`} className="py-2.5 flex items-center justify-between text-xs">
                     <div className="flex items-center gap-2.5 min-w-0 pr-2">
-                      <img src={item.image} alt={item.name} className="w-10 h-10 rounded-lg object-cover bg-slate-100 shrink-0" />
+                      <img src={item.image} alt={item.name} referrerPolicy="no-referrer" className="w-10 h-10 rounded-lg object-contain bg-white p-0.5 shrink-0" />
                       <div className="min-w-0">
-                        <h4 className="font-bold text-slate-900 truncate">{item.name}</h4>
-                        <span className="text-[10px] text-slate-400">Qty: {item.quantity} × ৳{item.price}</span>
+                        <h4 className="font-bold text-[#37413F] truncate">{item.name}</h4>
+                        <span className="text-[10px] text-[#858E8B]">Qty: {item.quantity} × ৳{item.price}</span>
                       </div>
                     </div>
-                    <span className="font-black text-slate-900 shrink-0">৳{(item.price * item.quantity).toFixed(0)}</span>
+                    <span className="font-black text-[#252B2A] shrink-0">৳{(item.price * item.quantity).toFixed(0)}</span>
                   </div>
                 ))}
               </div>
 
               {/* Price Calculation */}
-              <div className="space-y-2 text-xs text-slate-600 pt-3 border-t border-slate-100">
+              <div className="space-y-2 text-xs text-[#5F6967] pt-3 border-t border-slate-100">
                 <div className="flex justify-between">
                   <span>Subtotal</span>
-                  <span className="font-bold text-slate-900">৳{subtotal.toFixed(2)}</span>
+                  <span className="font-bold text-[#252B2A]">৳{subtotal.toFixed(2)}</span>
                 </div>
                 {discountAmount > 0 && (
                   <div className="flex justify-between text-emerald-700 font-bold">
@@ -433,21 +433,21 @@ export default function CheckoutPage({ onNavigate }) {
                 )}
                 <div className="flex justify-between">
                   <span>Shipping Fee</span>
-                  <span className="font-bold text-slate-900">
+                  <span className="font-bold text-[#252B2A]">
                     {shippingFee === 0 ? <span className="text-emerald-600">FREE</span> : `৳${shippingFee.toFixed(2)}`}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span>Govt. Tax / VAT (5%)</span>
-                  <span className="font-bold text-slate-900">৳{taxAmount.toFixed(2)}</span>
+                  <span className="font-bold text-[#252B2A]">৳{taxAmount.toFixed(2)}</span>
                 </div>
-                <div className="flex justify-between text-base font-black text-slate-900 pt-2 border-t border-slate-200">
+                <div className="flex justify-between text-base font-black text-[#252B2A] pt-2 border-t border-slate-200">
                   <span>Total Payable</span>
                   <span className="text-emerald-700">৳{totalAmount.toFixed(2)}</span>
                 </div>
               </div>
 
-              <div className="pt-2 text-[11px] text-slate-500 flex items-center gap-2 bg-emerald-50/50 p-3 rounded-lg border border-emerald-100">
+              <div className="pt-2 text-[11px] text-[#5F6967] flex items-center gap-2 bg-emerald-50/50 p-3 rounded-lg border border-emerald-100">
                 <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span>Inventory is held strictly upon placing this order to prevent overselling.</span>
               </div>

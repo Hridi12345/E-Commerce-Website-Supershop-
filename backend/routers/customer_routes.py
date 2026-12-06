@@ -839,7 +839,10 @@ def get_my_orders(db: Session = Depends(get_db), current_user: models.User = Dep
 
 @router.post("/portal/repeat-order/{order_number}")
 def repeat_order(order_number: str, db: Session = Depends(get_db), current_user: models.User = Depends(auth.get_current_user)):
-    o = db.query(models.Order).filter(models.Order.order_number == order_number).first()
+    o = db.query(models.Order).filter(
+        models.Order.order_number == order_number,
+        models.Order.user_id == current_user.id
+    ).first()
     if not o:
         raise HTTPException(status_code=404, detail="Order not found")
     
@@ -939,35 +942,130 @@ def delete_saved_address(
     return {"message": "Address deleted successfully"}
 
 # ----------------- CUSTOMER REVIEWS & COUPONS -----------------
+def _recalculate_product_review_stats(db: Session, product_id: int):
+    prod = db.query(models.Product).filter(models.Product.id == product_id).first()
+    if not prod:
+        return
+    revs = db.query(models.Review).filter(models.Review.product_id == product_id).all()
+    prod.reviews_count = len(revs)
+    prod.rating_avg = round(sum(rv.rating for rv in revs) / len(revs), 1) if revs else 5.0
+
 @router.get("/portal/reviews")
 def get_my_reviews(db: Session = Depends(get_db), current_user: models.User = Depends(auth.get_current_user)):
-    reviews = db.query(models.Review).filter(models.Review.user_id == current_user.id).all()
+    reviews = db.query(models.Review).filter(models.Review.user_id == current_user.id).order_by(desc(models.Review.created_at)).all()
     results = []
     for r in reviews:
         results.append({
             "id": r.id,
             "product_id": r.product_id,
             "product_name": r.product.name if r.product else "Product",
+            "product_slug": r.product.slug if r.product else None,
             "rating": r.rating,
             "title": r.title,
             "comment": r.comment,
-            "is_verified_buyer": r.is_verified_buyer,
+            "verified_purchase": bool(getattr(r, "verified_purchase", True)),
             "created_at": str(r.created_at)
         })
     return results
 
+@router.put("/portal/reviews/{review_id}")
+def update_my_review(
+    review_id: int,
+    data: dict,
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(auth.get_current_user)
+):
+    rev = db.query(models.Review).filter(
+        models.Review.id == review_id,
+        models.Review.user_id == current_user.id
+    ).first()
+    if not rev:
+        raise HTTPException(status_code=404, detail="Review not found")
+
+    if "rating" in data:
+        rating_val = int(data["rating"])
+        if rating_val < 1 or rating_val > 5:
+            raise HTTPException(status_code=400, detail="Rating must be between 1 and 5")
+        rev.rating = rating_val
+    if "title" in data:
+        rev.title = (data["title"] or "").strip()
+    if "comment" in data:
+        comment_val = (data["comment"] or "").strip()
+        if not comment_val:
+            raise HTTPException(status_code=400, detail="Review comment cannot be empty")
+        rev.comment = comment_val
+
+    db.flush()
+    _recalculate_product_review_stats(db, rev.product_id)
+    db.commit()
+    db.refresh(rev)
+    return {"message": "Review updated successfully", "id": rev.id}
+
+@router.delete("/portal/reviews/{review_id}")
+def delete_my_review(
+    review_id: int,
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(auth.get_current_user)
+):
+    rev = db.query(models.Review).filter(
+        models.Review.id == review_id,
+        models.Review.user_id == current_user.id
+    ).first()
+    if not rev:
+        raise HTTPException(status_code=404, detail="Review not found")
+
+    product_id = rev.product_id
+    db.delete(rev)
+    db.flush()
+    _recalculate_product_review_stats(db, product_id)
+    db.commit()
+    return {"message": "Review deleted successfully"}
+
 @router.get("/portal/coupons")
-def get_available_coupons(db: Session = Depends(get_db)):
-    coupons = db.query(models.Coupon).filter(models.Coupon.is_active == True).all()
-    return [
-        {
+def get_available_coupons(
+    db: Session = Depends(get_db),
+    current_user: Optional[models.User] = Depends(auth.get_current_user_optional)
+):
+    now = datetime.datetime.utcnow()
+    coupons = db.query(models.Coupon).all()
+    used_counts = {}
+    if current_user:
+        user_orders = db.query(models.Order).filter(
+            models.Order.user_id == current_user.id,
+            models.Order.coupon_code.isnot(None),
+            models.Order.status != "cancelled"
+        ).all()
+        for uo in user_orders:
+            c_code = (uo.coupon_code or "").upper()
+            if c_code:
+                used_counts[c_code] = used_counts.get(c_code, 0) + 1
+
+    results = []
+    for c in coupons:
+        times_used_by_me = used_counts.get((c.code or "").upper(), 0)
+        is_expired = bool((c.end_date and c.end_date < now) or not c.is_active)
+        if not current_user and is_expired:
+            continue
+        is_used = bool(current_user and times_used_by_me >= (c.per_user_usage_limit or 1))
+        if is_used:
+            status_label = "used"
+        elif is_expired or (c.global_usage_limit and (c.times_used or 0) >= c.global_usage_limit):
+            status_label = "expired"
+        else:
+            status_label = "available"
+
+        results.append({
             "code": c.code,
             "discount_type": c.discount_type,
             "discount_value": c.discount_value,
-            "min_spend": c.min_spend
-        }
-        for c in coupons
-    ]
+            "min_spend": c.min_spend,
+            "max_discount": c.max_discount,
+            "per_user_usage_limit": c.per_user_usage_limit,
+            "times_used_by_me": times_used_by_me,
+            "end_date": str(c.end_date) if c.end_date else None,
+            "status": status_label,
+        })
+    return results
 
 # ----------------- WISHLIST -----------------
 @router.get("/portal/wishlist")
@@ -1089,8 +1187,13 @@ def reply_to_ticket(
     if not t:
         raise HTTPException(status_code=404, detail="Ticket not found")
 
+    is_staff = current_user.role in ["super_admin", "admin", "operator", "customer_support"]
+    if not is_staff and t.user_id != current_user.id:
+        raise HTTPException(status_code=403, detail="Unauthorized access to this support ticket")
+    if t.status == "closed" and not is_staff:
+        raise HTTPException(status_code=400, detail="This support ticket is closed and can no longer receive replies.")
+
     messages = json.loads(t.messages_json or "[]")
-    is_staff = current_user.role in ["admin", "operator"]
     new_msg = {
         "sender": current_user.name,
         "is_agent": is_staff,

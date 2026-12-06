@@ -340,6 +340,53 @@ def transition_order_status(
 
     return {"message": f"Order status moved to {new_status}", "order_number": o.order_number, "status": o.status}
 
+@router.post("/{order_number}/cancel")
+def cancel_customer_order(
+    order_number: str,
+    data: Optional[dict] = None,
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(auth.get_current_user)
+):
+    """Allow an authenticated customer to cancel their own order prior to packing/dispatch."""
+    o = db.query(models.Order).filter(
+        models.Order.order_number == order_number,
+        models.Order.user_id == current_user.id
+    ).first()
+    if not o:
+        raise HTTPException(status_code=404, detail="Order not found")
+
+    cancellable_statuses = ["pending", "payment_confirmed", "processing_picking"]
+    if o.status not in cancellable_statuses:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Order cannot be cancelled once it is '{o.status.replace('_', ' ')}'. Please request a return or contact support."
+        )
+
+    old_status = o.status
+    o.status = "cancelled"
+    for item in o.items:
+        prod = db.query(models.Product).filter(models.Product.id == item.product_id).first()
+        if prod:
+            prod.stock_quantity += item.quantity
+
+    reason = (data or {}).get("reason") or "Cancelled by customer from account dashboard"
+    db.add(models.OrderLog(
+        order_id=o.id,
+        from_status=old_status,
+        to_status="cancelled",
+        changed_by=f"{current_user.name} (Customer)",
+        notes=reason
+    ))
+    db.add(models.CustomerActivityLog(
+        user_id=current_user.id,
+        activity_type="order_cancelled",
+        title=f"Order #{o.order_number} Cancelled",
+        description=reason
+    ))
+    db.commit()
+    db.refresh(o)
+    return {"message": f"Order #{o.order_number} has been cancelled.", "status": o.status}
+
 # ----------------- BULK DISPATCH TOOLS (PICKING LIST, PACKING SLIP, INVOICE, SHIPPING LABEL) -----------------
 @router.post("/bulk-dispatch-documents")
 def generate_bulk_dispatch_documents(

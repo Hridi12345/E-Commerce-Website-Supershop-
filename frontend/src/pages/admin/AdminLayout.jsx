@@ -9,6 +9,86 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { api } from '../../api';
 
+/** Reusable image picker supporting device upload, image URL, or leaving empty. */
+function ProductImagePicker({ imageUrl, onChangeUrl, onUploadFile, uploading, error }) {
+  return (
+    <div className="space-y-2.5 pt-1">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+        <label className="block text-slate-600 font-bold">
+          Product Image <span className="text-slate-400 font-normal">(Optional)</span>
+        </label>
+        <span className="text-[10px] text-slate-400">
+          Enter an image URL, upload a photo, or leave empty
+        </span>
+      </div>
+
+      {error && (
+        <div className="p-2 bg-rose-50 border border-rose-200 rounded-lg text-[11px] text-rose-700 font-medium">
+          {error}
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <label className="border border-dashed border-slate-300 hover:border-emerald-500 rounded-xl p-3 bg-slate-50 flex items-center gap-2.5 cursor-pointer transition-colors">
+          <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+            <Upload className="w-4 h-4" />
+          </div>
+          <div className="min-w-0">
+            <p className="font-bold text-slate-800 text-[11px] truncate">
+              {uploading ? 'Uploading photo...' : 'Upload from Device'}
+            </p>
+            <p className="text-[10px] text-slate-500 truncate">JPG, PNG, WebP (max 5MB)</p>
+          </div>
+          <input
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/jpg"
+            disabled={uploading}
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (file) onUploadFile(file);
+              e.target.value = '';
+            }}
+            className="hidden"
+          />
+        </label>
+
+        <div className="border border-slate-200 rounded-xl p-2.5 bg-slate-50 flex flex-col justify-center">
+          <span className="text-[10px] font-bold text-slate-500 mb-1">Or Image URL</span>
+          <input
+            type="text"
+            placeholder="https://... or /uploads/..."
+            value={imageUrl || ''}
+            onChange={(e) => onChangeUrl(e.target.value)}
+            className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:border-emerald-500 focus:outline-hidden"
+          />
+        </div>
+      </div>
+
+      {imageUrl && (
+        <div className="flex items-center gap-3 p-2 bg-slate-50 border border-slate-200 rounded-xl">
+          <img
+            src={imageUrl}
+            alt="Product preview"
+            referrerPolicy="no-referrer"
+            className="w-12 h-12 rounded-lg object-contain bg-white border border-slate-200 p-0.5 shrink-0"
+          />
+          <div className="flex-1 min-w-0">
+            <p className="text-[10px] font-bold text-slate-600">Current Image</p>
+            <p className="text-[11px] text-slate-500 font-mono truncate">{imageUrl}</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onChangeUrl('')}
+            className="text-[11px] font-bold text-rose-600 hover:text-rose-800 px-2 py-1 cursor-pointer shrink-0"
+          >
+            Remove
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function AdminLayout({ initialTab = 'dashboard', onExitAdmin, onLogout, onNavigateAdmin }) {
   const { adminUser, user } = useAuth();
   const currentAdmin = adminUser || user;
@@ -89,6 +169,8 @@ export default function AdminLayout({ initialTab = 'dashboard', onExitAdmin, onL
   const [newProductStock, setNewProductStock] = useState(50);
   const [newProductDescription, setNewProductDescription] = useState('');
   const [newProductImageUrl, setNewProductImageUrl] = useState('');
+  const [productImageUploading, setProductImageUploading] = useState(false);
+  const [productImageUploadError, setProductImageUploadError] = useState('');
 
   // Variant Matrix Generator state
   const [matrixBaseSku, setMatrixBaseSku] = useState('SUS-RICE');
@@ -654,8 +736,50 @@ export default function AdminLayout({ initialTab = 'dashboard', onExitAdmin, onL
     }
   };
 
+  const handleProductImageUpload = async (file, isEdit = false) => {
+    if (!file) return;
+    setProductImageUploadError('');
+
+    const allowed = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    if (!allowed.includes(file.type) && !['jpg', 'jpeg', 'png', 'webp'].includes(ext)) {
+      setProductImageUploadError('Invalid image format. Only JPG, JPEG, PNG, and WebP are allowed.');
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setProductImageUploadError('Image exceeds the 5MB limit. Please choose a smaller file.');
+      return;
+    }
+
+    setProductImageUploading(true);
+    try {
+      const fd = new FormData();
+      fd.append('file', file);
+      fd.append('alt_text', file.name.split('.')[0]);
+      const res = await api.uploadMedia(fd);
+      const uploadedUrl = res?.asset?.file_url || res?.file_url || '';
+      if (!uploadedUrl) {
+        throw new Error('Upload completed without returning an image URL');
+      }
+      if (isEdit) {
+        setEditingProduct((prev) =>
+          prev
+            ? { ...prev, image_url: uploadedUrl, thumbnail: uploadedUrl }
+            : prev
+        );
+      } else {
+        setNewProductImageUrl(uploadedUrl);
+      }
+    } catch (err) {
+      setProductImageUploadError('Image upload failed: ' + (err.message || 'Server error'));
+    } finally {
+      setProductImageUploading(false);
+    }
+  };
+
   const handleCreateProduct = async (e) => {
     e.preventDefault();
+    const cleanedImg = (newProductImageUrl || '').trim();
     try {
       await api.createProduct({
         name: newProductName,
@@ -668,7 +792,7 @@ export default function AdminLayout({ initialTab = 'dashboard', onExitAdmin, onL
         category_id: parseInt(newProductCategoryId || categories[0]?.id || 1),
         brand_id: parseInt(newProductBrandId || brands[0]?.id || 1),
         short_description: newProductDescription,
-        images: newProductImageUrl ? [newProductImageUrl] : []
+        images: cleanedImg ? [cleanedImg] : []
       });
       setShowProductModal(false);
       setNewProductName('');
@@ -676,6 +800,7 @@ export default function AdminLayout({ initialTab = 'dashboard', onExitAdmin, onL
       setNewProductSalePrice('');
       setNewProductDescription('');
       setNewProductImageUrl('');
+      setProductImageUploadError('');
       loadTabData('products');
       alert('Product created successfully!');
     } catch (err) {
@@ -686,6 +811,9 @@ export default function AdminLayout({ initialTab = 'dashboard', onExitAdmin, onL
   const handleUpdateProduct = async (e) => {
     e.preventDefault();
     if (!editingProduct) return;
+    const cleanedImg = (editingProduct.image_url || '').trim();
+    const extraGallery = Array.isArray(editingProduct.images) ? editingProduct.images.slice(1) : [];
+    const updatedImages = cleanedImg ? [cleanedImg, ...extraGallery.filter((img) => img !== cleanedImg)] : [];
     try {
       await api.updateProduct(editingProduct.id, {
         name: editingProduct.name,
@@ -696,9 +824,11 @@ export default function AdminLayout({ initialTab = 'dashboard', onExitAdmin, onL
         stock_quantity: parseInt(editingProduct.stock_quantity),
         short_description: editingProduct.short_description || '',
         category_id: parseInt(editingProduct.category_id || categories[0]?.id || 1),
-        brand_id: parseInt(editingProduct.brand_id || brands[0]?.id || 1)
+        brand_id: parseInt(editingProduct.brand_id || brands[0]?.id || 1),
+        images: updatedImages
       });
       setEditingProduct(null);
+      setProductImageUploadError('');
       loadTabData('products');
       alert('Product updated successfully!');
     } catch (err) {
@@ -1198,12 +1328,12 @@ export default function AdminLayout({ initialTab = 'dashboard', onExitAdmin, onL
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               onClick={() => setMobileSidebarOpen(true)}
-              className="md:hidden p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer shrink-0"
+              className="md:hidden p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#37413F] cursor-pointer shrink-0"
               aria-label="Open sidebar menu"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <h1 className="text-sm sm:text-base font-black text-slate-900 capitalize tracking-tight truncate">
+            <h1 className="text-sm sm:text-base font-black text-[#252B2A] capitalize tracking-tight truncate">
               {activeTab.replace('_', ' ')}
             </h1>
             {currentAdmin?.role === 'operator' && (
@@ -1214,8 +1344,8 @@ export default function AdminLayout({ initialTab = 'dashboard', onExitAdmin, onL
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-3 text-xs shrink-0">
-            <span className="text-slate-500 font-medium hidden lg:inline">
-              Signed in: <strong className="text-slate-800">{currentAdmin?.name || 'Administrator'}</strong>
+            <span className="text-[#858E8B] font-medium hidden lg:inline">
+              Signed in: <strong className="text-[#37413F]">{currentAdmin?.name || 'Administrator'}</strong>
             </span>
 
             {/* Back to Customer Storefront */}
@@ -1223,7 +1353,7 @@ export default function AdminLayout({ initialTab = 'dashboard', onExitAdmin, onL
               href="/"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl flex items-center gap-1.5 transition-colors cursor-pointer text-xs"
+              className="bg-slate-100 hover:bg-slate-200 text-[#37413F] font-bold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl flex items-center gap-1.5 transition-colors cursor-pointer text-xs"
               title="Open customer storefront in a new tab"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
@@ -1329,7 +1459,7 @@ export default function AdminLayout({ initialTab = 'dashboard', onExitAdmin, onL
                     />
                     <button
                       onClick={() => loadAnalyticsData('custom', analyticsStartDate, analyticsEndDate)}
-                      className="bg-slate-900 text-white font-bold px-3 py-1 rounded-lg cursor-pointer hover:bg-black transition-colors"
+                      className="bg-[#37413F] text-white font-bold px-3 py-1 rounded-lg cursor-pointer hover:bg-[#252B2A] transition-colors"
                     >
                       Apply
                     </button>
@@ -1950,7 +2080,10 @@ export default function AdminLayout({ initialTab = 'dashboard', onExitAdmin, onL
                 </div>
                 <div className="flex items-center gap-2">
                   <button
-                    onClick={() => setShowProductModal(true)}
+                    onClick={() => {
+                      setProductImageUploadError('');
+                      setShowProductModal(true);
+                    }}
                     className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer shadow-xs"
                   >
                     <Plus className="w-4 h-4" /> Add Product
@@ -2006,7 +2139,7 @@ export default function AdminLayout({ initialTab = 'dashboard', onExitAdmin, onL
                       {filteredProducts.map((p) => (
                         <tr key={p.id} className="hover:bg-slate-50">
                           <td className="p-3 font-bold text-slate-900 flex items-center gap-2">
-                            <img src={p.thumbnail || "https://images.unsplash.com/photo-1542838132-92c53300491e?w=80"} alt="" className="w-9 h-9 rounded-lg object-cover bg-slate-100" />
+                            <img src={p.thumbnail || "https://images.unsplash.com/photo-1542838132-92c53300491e?w=80"} alt="" referrerPolicy="no-referrer" className="w-9 h-9 rounded-lg object-contain bg-white border border-slate-200 p-0.5 shrink-0" />
                             <span>{p.name}</span>
                           </td>
                           <td className="p-3 font-mono text-slate-600 font-bold">{p.sku}</td>
@@ -2018,7 +2151,13 @@ export default function AdminLayout({ initialTab = 'dashboard', onExitAdmin, onL
                           <td className="p-3 font-bold text-slate-800">{p.stock_quantity} units</td>
                           <td className="p-3 whitespace-nowrap">
                             <button
-                              onClick={() => setEditingProduct({ ...p })}
+                              onClick={() => {
+                                setProductImageUploadError('');
+                                setEditingProduct({
+                                  ...p,
+                                  image_url: p.thumbnail || p.images?.[0] || ''
+                                });
+                              }}
                               className="text-emerald-700 hover:text-emerald-900 font-bold cursor-pointer mr-3"
                             >
                               Edit
@@ -3549,7 +3688,7 @@ export default function AdminLayout({ initialTab = 'dashboard', onExitAdmin, onL
                                       alt={b.name || b.title}
                                       className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                                     />
-                                    <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+                                    <div className="absolute inset-0 bg-[#252B2A]/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
                                       <Eye className="w-4 h-4" />
                                     </div>
                                   </div>
@@ -3819,10 +3958,10 @@ export default function AdminLayout({ initialTab = 'dashboard', onExitAdmin, onL
                     <label className="block text-slate-700 font-bold mb-1">Logo URL</label>
                     <div className="flex gap-3 items-center">
                       <input
-                        type="url"
+                        type="text"
                         value={storeSettings.logo_url || ''}
                         onChange={(e) => setStoreSettings({ ...storeSettings, logo_url: e.target.value })}
-                        placeholder="https://..."
+                        placeholder="/images/sushop-logo.png"
                         className="flex-1 bg-slate-50 p-2.5 rounded-xl border border-slate-200 font-mono text-[11px]"
                       />
                       {storeSettings.logo_url && (
@@ -4481,16 +4620,20 @@ export default function AdminLayout({ initialTab = 'dashboard', onExitAdmin, onL
                   />
                 </div>
               </div>
-              <div>
-                <label className="block text-slate-600 font-bold mb-1">Image URL</label>
-                <input
-                  type="url"
-                  placeholder="https://images.unsplash.com/..."
-                  value={newProductImageUrl}
-                  onChange={(e) => setNewProductImageUrl(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5"
-                />
-              </div>
+              <ProductImagePicker
+                imageUrl={newProductImageUrl}
+                onChangeUrl={setNewProductImageUrl}
+                onUploadFile={(file) => handleProductImageUpload(file, false)}
+                uploading={productImageUploading}
+                error={productImageUploadError}
+              />
+              <ProductImagePicker
+                imageUrl={editingProduct.image_url}
+                onChangeUrl={(val) => setEditingProduct((prev) => ({ ...prev, image_url: val }))}
+                onUploadFile={(file) => handleProductImageUpload(file, true)}
+                uploading={productImageUploading}
+                error={productImageUploadError}
+              />
               <div>
                 <label className="block text-slate-600 font-bold mb-1">Short Description</label>
                 <textarea
@@ -4596,6 +4739,13 @@ export default function AdminLayout({ initialTab = 'dashboard', onExitAdmin, onL
                   />
                 </div>
               </div>
+              <ProductImagePicker
+                imageUrl={editingProduct.image_url}
+                onChangeUrl={(val) => setEditingProduct((prev) => ({ ...prev, image_url: val }))}
+                onUploadFile={(file) => handleProductImageUpload(file, true)}
+                uploading={productImageUploading}
+                error={productImageUploadError}
+              />
               <div>
                 <label className="block text-slate-600 font-bold mb-1">Short Description</label>
                 <textarea

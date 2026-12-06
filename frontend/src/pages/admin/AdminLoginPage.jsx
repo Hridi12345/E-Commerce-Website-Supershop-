@@ -107,7 +107,7 @@ export default function AdminLoginPage({ onExitAdmin, onLoginSuccess }) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="admin@example.com"
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-3.5 py-2.5 text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 font-medium transition-colors"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-3.5 py-2.5 text-white placeholder:text-[#9AA3A0] focus:outline-none focus:border-emerald-500 font-medium transition-colors"
                 />
               </div>
             </div>
@@ -137,7 +137,7 @@ export default function AdminLoginPage({ onExitAdmin, onLoginSuccess }) {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-10 py-2.5 text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 font-medium transition-colors"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-10 py-2.5 text-white placeholder:text-[#9AA3A0] focus:outline-none focus:border-emerald-500 font-medium transition-colors"
                 />
                 <button
                   type="button"

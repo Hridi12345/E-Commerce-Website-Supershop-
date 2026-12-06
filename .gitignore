@@ -18,7 +18,6 @@ __pycache__/
 
 # Binaries & Large Executables
 *.exe
-cloudflared.exe
 
 # Build Outputs
 dist/

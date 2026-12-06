@@ -183,11 +183,12 @@ def update_profile(data: dict, current_user: models.User = Depends(auth.get_curr
 
 @router.get("/gdpr-export")
 def export_gdpr_data(current_user: models.User = Depends(auth.get_current_user), db: Session = Depends(get_db)):
-    """GDPR / CCPA customer data export workflow"""
+    """Download customer's own personal data, orders, and support interactions"""
     orders = db.query(models.Order).filter(models.Order.user_id == current_user.id).all()
     addresses = db.query(models.Address).filter(models.Address.user_id == current_user.id).all()
     reviews = db.query(models.Review).filter(models.Review.user_id == current_user.id).all()
-    
+    tickets = db.query(models.SupportTicket).filter(models.SupportTicket.user_id == current_user.id).all()
+
     export_payload = {
         "user_profile": {
             "id": current_user.id,
@@ -202,9 +203,11 @@ def export_gdpr_data(current_user: models.User = Depends(auth.get_current_user),
                 "type": a.address_type,
                 "full_name": a.full_name,
                 "phone": a.phone,
+                "building": a.building,
                 "street": a.street,
                 "city": a.city,
-                "country": a.country
+                "country": a.country,
+                "is_default": a.is_default
             } for a in addresses
         ],
         "order_history": [
@@ -213,7 +216,8 @@ def export_gdpr_data(current_user: models.User = Depends(auth.get_current_user),
                 "date": str(o.created_at),
                 "total": o.total_amount,
                 "status": o.status,
-                "payment_method": o.payment_method
+                "payment_method": o.payment_method,
+                "payment_status": o.payment_status
             } for o in orders
         ],
         "submitted_reviews": [
@@ -224,20 +228,46 @@ def export_gdpr_data(current_user: models.User = Depends(auth.get_current_user),
                 "comment": r.comment,
                 "date": str(r.created_at)
             } for r in reviews
+        ],
+        "support_interactions": [
+            {
+                "ticket_number": t.ticket_number,
+                "subject": t.subject,
+                "category": t.category,
+                "status": t.status,
+                "created_at": str(t.created_at),
+                "messages": json.loads(t.messages_json or "[]")
+            } for t in tickets
         ]
     }
-    return {"gdpr_export": export_payload, "exported_at": str(current_user.created_at)}
+    return {
+        "account_data_export": export_payload,
+        "exported_at": str(datetime.utcnow())
+    }
 
 @router.delete("/gdpr-delete")
 def delete_gdpr_account(current_user: models.User = Depends(auth.get_current_user), db: Session = Depends(get_db)):
-    """GDPR Right to Be Forgotten deletion workflow"""
+    """Remove customer account and identifying PII while retaining anonymized financial records."""
     db.query(models.Order).filter(models.Order.user_id == current_user.id).update({
-        "customer_name": "Deleted Customer (GDPR)",
-        "customer_email": "anonymized@deleted.gdpr",
-        "customer_phone": "0000000000",
+        "user_id": None,
+        "customer_name": "Deleted Customer",
+        "customer_email": "deleted@anonymized.local",
+        "customer_phone": "REDACTED",
         "shipping_address_json": "{}",
         "billing_address_json": "{}"
-    })
+    }, synchronize_session="fetch")
+    db.query(models.SupportTicket).filter(models.SupportTicket.user_id == current_user.id).update({
+        "user_id": None,
+        "customer_name": "Deleted Customer",
+        "customer_email": "deleted@anonymized.local"
+    }, synchronize_session="fetch")
+    db.query(models.Review).filter(models.Review.user_id == current_user.id).update({
+        "user_id": None,
+        "customer_name": "Deleted Customer"
+    }, synchronize_session="fetch")
     db.delete(current_user)
     db.commit()
-    return {"message": "Your account and personal data have been completely deleted according to GDPR/CCPA regulations."}
+    return {
+        "deleted": True,
+        "message": "Your account and identifying personal details have been removed. Required transaction and financial records remain retained in anonymized form."
+    }

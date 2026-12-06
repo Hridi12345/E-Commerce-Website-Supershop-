@@ -2,9 +2,69 @@
 
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-800 antialiased;
+    @apply bg-[#FAF6EE] antialiased;
+    color: #5F6967;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   }
+
+  h1 {
+    color: #252B2A;
+  }
+
+  h2, h3, h4, h5, h6 {
+    color: #37413F;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #9AA3A0;
+    opacity: 1;
+  }
+}
+
+.prose h1,
+.prose h2 {
+  color: #252B2A;
+}
+
+.prose h3,
+.prose h4,
+.prose strong,
+.prose th {
+  color: #37413F;
+}
+
+.prose p,
+.prose li,
+.prose td {
+  color: #5F6967;
+}
+
+/* Homepage Category Marquee - Continuous Seamless Right-to-Left Loop */
+@keyframes category-marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.category-marquee-wrapper {
+  overflow: hidden;
+  width: 100%;
+}
+
+.category-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: category-marquee-rtl 36s linear infinite;
+}
+
+.category-marquee-wrapper:hover .category-marquee-track,
+.category-marquee-wrapper:focus-within .category-marquee-track {
+  animation-play-state: paused;
 }
 
 /* Custom scrollbar */

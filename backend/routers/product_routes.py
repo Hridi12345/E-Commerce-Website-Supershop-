@@ -236,6 +236,7 @@ def generate_variant_matrix(data: dict, current_user: models.User = Depends(auth
 def list_products(
     category_id: Optional[int] = None,
     brand_id: Optional[int] = None,
+    brand_ids: Optional[str] = None,
     search: Optional[str] = None,
     min_price: Optional[float] = None,
     max_price: Optional[float] = None,
@@ -257,7 +258,11 @@ def list_products(
         sub_cat_ids = [c.id for c in db.query(models.Category.id).filter(models.Category.parent_id == category_id).all()]
         cat_ids = [category_id] + sub_cat_ids
         query = query.filter(models.Product.category_id.in_(cat_ids))
-    if brand_id:
+    if brand_ids:
+        parsed_brand_ids = [int(b.strip()) for b in brand_ids.split(",") if b.strip().isdigit()]
+        if parsed_brand_ids:
+            query = query.filter(models.Product.brand_id.in_(parsed_brand_ids))
+    elif brand_id:
         query = query.filter(models.Product.brand_id == brand_id)
     if search:
         query = query.filter(or_(

@@ -141,12 +141,21 @@ def seed_database(db: Session):
     # 3. Brands
     brands = [
         models.Brand(name="SuShop Fresh", slug="sushop-fresh", description="Farm-direct fresh daily organic produce"),
-        models.Brand(name="Pran Premium", slug="pran", description="Leading food and dairy products"),
-        models.Brand(name="ACI Pure", slug="aci-pure", description="Purity guaranteed flour, salt, and spices"),
-        models.Brand(name="Radhuni", slug="radhuni", description="Authentic spices and recipe mixes"),
-        models.Brand(name="Unilever", slug="unilever", description="Personal care and household solutions"),
-        models.Brand(name="Nestlé", slug="nestle", description="Nutrition, health, and wellness foods"),
-        models.Brand(name="Aarong Earth", slug="aarong-earth", description="Organic natural wellness and lifestyle products")
+        models.Brand(name="Pran Premium", slug="pran", description="Leading food, beverage, and spice products"),
+        models.Brand(name="ACI Pure", slug="aci-pure", description="Purity guaranteed salt, rice, flour, and hygiene"),
+        models.Brand(name="Radhuni", slug="radhuni", description="Authentic Bangladeshi spices and cooking oils"),
+        models.Brand(name="Unilever", slug="unilever", description="Trusted personal care and household cleaning brands"),
+        models.Brand(name="Nestlé", slug="nestle", description="Nutrition, dairy, and culinary essentials"),
+        models.Brand(name="Aarong Dairy", slug="aarong-dairy", description="Pure farm-fresh milk, ghee, and dairy"),
+        models.Brand(name="Rupchanda", slug="rupchanda", description="Fortified cooking oils and kitchen staples"),
+        models.Brand(name="Fresh", slug="fresh", description="Daily essentials including flour, sugar, and dairy"),
+        models.Brand(name="Ispahani", slug="ispahani", description="Premium Bangladeshi tea blends"),
+        models.Brand(name="Dano", slug="dano", description="Rich full cream dairy nutrition"),
+        models.Brand(name="Reckitt", slug="reckitt", description="Home hygiene and germ protection essentials"),
+        models.Brand(name="Tang", slug="tang", description="Refreshing fruit-flavored instant drinks"),
+        models.Brand(name="Johnson's Baby", slug="johnsons-baby", description="Gentle skincare and care for babies"),
+        models.Brand(name="Olympic", slug="olympic", description="Classic Bangladeshi biscuits and snacks"),
+        models.Brand(name="Horlicks", slug="horlicks", description="Malted nutritional health drinks")
     ]
     db.add_all(brands)
     db.flush()
@@ -177,177 +186,233 @@ def seed_database(db: Session):
     db.add_all([attr_weight, attr_flavor, attr_size])
     db.flush()
 
-    # 6. Comprehensive Products (SuShop - Pure English)
+    # 6. Comprehensive Curated Grocery Catalog
+    seed_now = datetime.datetime.utcnow()
+    brand_by_slug = {b.slug: b.id for b in brands}
+    cat_by_slug = {
+        "grocery": cat_grocery.id,
+        "dairy-breakfast": cat_dairy.id,
+        "household": cat_household.id,
+        "personal-care": cat_personal.id,
+        "beverages": cat_beverages.id,
+        "baby-care": cat_baby.id,
+        "fashion": cat_fashion.id,
+        "fresh-fruits": sub_fruits.id,
+        "farm-vegetables": sub_veg.id,
+        "rice-grains": sub_rice_flour.id,
+        "milk-butter-cheese": sub_milk_cheese.id,
+    }
+
     p1 = models.Product(
-        name="Organic Honeycrisp Red Apples (Farm Fresh)",
+        name="China Fuji Red Apple (1 kg)",
         slug="organic-honeycrisp-red-apples",
         sku="SU-APP-001",
         category_id=sub_fruits.id,
-        brand_id=brands[0].id,
-        base_price=320.0,
-        cost_price=220.0,
-        sale_price=280.0,
-        tiered_b2b_pricing=json.dumps([{"min_qty": 5, "price": 260.0}, {"min_qty": 20, "price": 240.0}]),
-        short_description="Crisp, sweet, and handpicked organic Honeycrisp apples delivered chilled.",
-        description="<p>Our <strong>SuShop Fresh Honeycrisp Apples</strong> are grown sustainably without harsh pesticides. Known for their perfect balance of honeyed sweetness and crisp juiciness, they make a nutritious snack or culinary delight.</p><ul><li>100% Organic & Naturally Ripened</li><li>Chilled Doorstep Delivery</li><li>Rich in Dietary Fiber & Vitamin C</li></ul>",
-        technical_specs=json.dumps({"Origin": "Dinajpur Valley", "Storage": "Refrigerate at 4°C", "Shelf Life": "7 Days", "Certification": "Organic Certified"}),
-        images=json.dumps([
-            "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=600&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1579613832125-5d34a13ffe0a?w=600&auto=format&fit=crop&q=80"
-        ]),
-        video_url="https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-        viewer_360_images=json.dumps([
-            "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1579613832125-5d34a13ffe0a?w=400&auto=format&fit=crop&q=80"
-        ]),
+        brand_id=brand_by_slug["sushop-fresh"],
+        base_price=399.0,
+        cost_price=290.0,
+        sale_price=339.0,
+        tiered_b2b_pricing=json.dumps([{"min_qty": 5, "price": 315.0}, {"min_qty": 20, "price": 295.0}]),
+        short_description="Crisp, juicy, naturally sweet Fuji red apples delivered chilled.",
+        description="<p>Handpicked premium Fuji red apples packed fresh for crisp snacking and family nutrition.</p>",
+        technical_specs=json.dumps({"Net Weight": "1 kg", "Storage": "Refrigerate at 4°C", "Origin": "Imported"}),
+        images=json.dumps(["https://i.chaldn.com/_mpimage/china-fuji-apple-50-gm-1-kg?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D114752&q=best&v=1&m=400"]),
         downloadable_pdf="/downloads/apple-nutrition-guide.pdf",
         stock_indicator_type="in_stock",
         stock_quantity=85,
         safety_stock_threshold=10,
-        is_featured=True,
+        is_featured=False,
         is_flash_sale=True,
         flash_sale_discount_pct=15.0,
         rating_avg=4.9,
-        reviews_count=24
+        reviews_count=24,
+        created_at=seed_now - datetime.timedelta(days=10)
     )
 
     p2 = models.Product(
-        name="ACI Pure Premium Aromatic Long-Grain Rice",
-        slug="aci-pure-nazirshail-rice",  # Keep slug for backward compatibility with automated tests
+        name="ACI Pure Miniket Rice Premium (10 kg)",
+        slug="aci-pure-nazirshail-rice",
         sku="SU-RICE-002",
         category_id=sub_rice_flour.id,
-        brand_id=brands[2].id,
-        base_price=450.0,
-        cost_price=350.0,
-        sale_price=420.0,
-        tiered_b2b_pricing=json.dumps([{"min_qty": 10, "price": 395.0}]),
-        short_description="Slender grain, naturally fragrant premium long-grain rice sorted using optical laser sorter.",
-        description="<p>ACI Pure Aromatic Long-Grain Rice provides non-sticky, long, and pristine white rice grains ideal for everyday family dining and festive pilaf dishes.</p>",
-        technical_specs=json.dumps({"Weight": "5kg", "Grain Length": "Extra Long", "Milling Type": "Silk Polished", "Country": "Bangladesh"}),
-        images=json.dumps([
-            "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1536304929831-ee1ca9d44906?w=600&auto=format&fit=crop&q=80"
-        ]),
+        brand_id=brand_by_slug["aci-pure"],
+        base_price=950.0,
+        cost_price=830.0,
+        sale_price=895.0,
+        tiered_b2b_pricing=json.dumps([{"min_qty": 10, "price": 860.0}]),
+        short_description="Slender, silk-polished aromatic Miniket rice sorted with optical laser technology.",
+        description="<p>ACI Pure Miniket Rice Premium (10 kg) cooks into soft, non-sticky long grains every day.</p>",
+        technical_specs=json.dumps({"Weight": "10 kg", "Brand": "ACI Pure", "Milling": "Laser Sorted"}),
+        images=json.dumps(["https://i.chaldn.com/_mpimage/aci-pure-miniket-rice-premium-10-kg?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D177231&q=best&v=1&m=400"]),
         stock_indicator_type="in_stock",
         stock_quantity=140,
         safety_stock_threshold=15,
         is_featured=True,
+        is_flash_sale=False,
         rating_avg=4.8,
-        reviews_count=18
+        reviews_count=34,
+        created_at=seed_now - datetime.timedelta(days=15)
     )
 
     p3 = models.Product(
-        name="SuShop Daily Farm Pasteurized Whole Milk",
+        name="Aarong Dairy Pasteurized Liquid Milk (1 Ltr)",
         slug="sushop-daily-pasteurized-whole-milk",
         sku="SU-MILK-003",
         category_id=sub_milk_cheese.id,
-        brand_id=brands[0].id,
-        base_price=95.0,
-        cost_price=70.0,
-        sale_price=90.0,
-        short_description="Freshly homogenized, nutrient-dense whole cow milk, rich in calcium and vitamin D3.",
-        description="<p>Delivered from dairy farms within 6 hours of milking, pasteurized to the highest hygiene benchmarks.</p>",
-        technical_specs=json.dumps({"Fat Content": "3.5% Min", "Volume": "1000ml", "Storage": "Keep Chilled"}),
-        images=json.dumps([
-            "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600&auto=format&fit=crop&q=80"
-        ]),
-        stock_indicator_type="low_stock",
-        stock_quantity=6,
+        brand_id=brand_by_slug["aarong-dairy"],
+        base_price=105.0,
+        cost_price=84.0,
+        sale_price=None,
+        short_description="Freshly pasteurized pure cow milk delivered chilled from trusted dairy farms.",
+        description="<p>Aarong Dairy Pasteurized Milk retains farm-fresh taste, calcium, and protein in every glass.</p>",
+        technical_specs=json.dumps({"Volume": "1 Litre", "Brand": "Aarong Dairy", "Storage": "Keep Refrigerated"}),
+        images=json.dumps(["https://i.chaldn.com/_mpimage/aarong-dairy-pasteurized-liquid-milk-1-ltr?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D119561&q=best&v=1&m=400"]),
+        stock_indicator_type="in_stock",
+        stock_quantity=95,
         safety_stock_threshold=8,
-        is_featured=True,
-        is_flash_sale=True,
-        flash_sale_discount_pct=10.0,
-        rating_avg=4.7,
-        reviews_count=32
+        is_featured=False,
+        is_flash_sale=False,
+        rating_avg=4.8,
+        reviews_count=115,
+        created_at=seed_now - datetime.timedelta(days=20)
     )
 
     p4 = models.Product(
-        name="Radhuni Pure Cold-Pressed Virgin Mustard Oil",
+        name="Radhuni Pure Mustard Oil (1 Ltr)",
         slug="radhuni-mustard-oil",
         sku="SU-OIL-004",
         category_id=cat_grocery.id,
-        brand_id=brands[3].id,
-        base_price=360.0,
-        cost_price=280.0,
+        brand_id=brand_by_slug["radhuni"],
+        base_price=380.0,
+        cost_price=295.0,
         sale_price=340.0,
-        short_description="Cold pressed pure virgin mustard oil with sharp natural aroma for gourmet cooking and dressing.",
-        description="<p>Extracted from sorted golden and brown mustard seeds, retaining full natural aroma, omega fatty acids, and wellness benefits.</p>",
-        technical_specs=json.dumps({"Volume": "1 Litre", "Processing": "Cold Pressed Virgin Extraction", "Packaging": "Food Grade Bottle"}),
-        images=json.dumps([
-            "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=80"
-        ]),
+        short_description="Authentic pungent pure mustard oil pressed from selected local mustard seeds.",
+        description="<p>Radhuni Pure Mustard Oil (1 Ltr) brings traditional Bangladeshi aroma and purity to everyday cooking, pickles, and bhorta.</p>",
+        technical_specs=json.dumps({"Volume": "1 Litre", "Brand": "Radhuni", "Packaging": "PET Bottle"}),
+        images=json.dumps(["https://i.chaldn.com/_mpimage/radhuni-pure-mustard-oil-1-ltr?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D132549&q=best&v=1&m=400"]),
         stock_indicator_type="in_stock",
         stock_quantity=60,
+        is_featured=False,
+        is_flash_sale=True,
+        flash_sale_discount_pct=11.0,
         rating_avg=4.9,
-        reviews_count=45
+        reviews_count=45,
+        created_at=seed_now - datetime.timedelta(days=10)
     )
 
     p5 = models.Product(
-        name="Nestlé Nido FortiGrow Nutrition Milk Powder",
+        name="Nestlé Nido FortiGrow Milk Powder Tin (1 kg)",
         slug="nestle-nido-fortigrow-milk-powder",
         sku="SU-NIDO-005",
         category_id=cat_dairy.id,
-        brand_id=brands[5].id,
-        base_price=980.0,
-        cost_price=820.0,
-        sale_price=940.0,
-        short_description="Specially formulated with iron, zinc, and vitamins for growing kids and active adults.",
-        description="<p>Nido FortiGrow delivers comprehensive macro and micro nutrients that support physical development and immune defense.</p>",
-        technical_specs=json.dumps({"Net Weight": "1000g Tin", "Shelf Life": "18 Months", "Allergen": "Contains Milk & Soy"}),
-        images=json.dumps([
-            "https://images.unsplash.com/photo-1527515862127-a4fc05baf7a5?w=600&auto=format&fit=crop&q=80"
-        ]),
+        brand_id=brand_by_slug["nestle"],
+        base_price=1400.0,
+        cost_price=1220.0,
+        sale_price=1320.0,
+        short_description="Fortified with iron, zinc, calcium, and vitamins to support growing children.",
+        description="<p>Nestlé Nido FortiGrow 1 kg airtight tin delivers complete daily dairy nutrition.</p>",
+        technical_specs=json.dumps({"Weight": "1 kg Tin", "Brand": "Nestlé Nido", "Shelf Life": "18 Months"}),
+        images=json.dumps(["https://i.chaldn.com/_mpimage/nestle-nido-fortigrow-full-cream-milk-powder-tin-1-kg?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D131372&q=best&v=1&m=400"]),
         stock_indicator_type="in_stock",
         stock_quantity=35,
-        rating_avg=4.8,
-        reviews_count=19
+        is_featured=True,
+        is_flash_sale=False,
+        rating_avg=4.9,
+        reviews_count=22,
+        created_at=seed_now - datetime.timedelta(days=15)
     )
 
     p6 = models.Product(
-        name="Aarong Earth Herbal Neem & Turmeric Face Wash",
+        name="Dettol Original Germ Defence Soap (100 gm)",
         slug="aarong-earth-neem-turmeric-face-wash",
         sku="SU-FAC-006",
         category_id=cat_personal.id,
-        brand_id=brands[6].id,
-        base_price=250.0,
-        cost_price=160.0,
-        sale_price=220.0,
-        short_description="Natural antibacterial purifying cleanser with pure neem extract and organic turmeric.",
-        description="<p>Gentle on sensitive skin, removes deep impurities and controls excess oil without over-drying.</p>",
-        technical_specs=json.dumps({"Skin Type": "All Skin Types", "Net Volume": "150ml", "Sulfate Free": "Yes"}),
-        images=json.dumps([
-            "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600&auto=format&fit=crop&q=80"
-        ]),
+        brand_id=brand_by_slug["reckitt"],
+        base_price=80.0,
+        cost_price=62.0,
+        sale_price=None,
+        short_description="Trusted pine-scented antibacterial bathing bar offering daily germ protection.",
+        description="<p>Dettol Original Germ Defence Soap gently cleanses skin while shielding against everyday germs.</p>",
+        technical_specs=json.dumps({"Weight": "100 gm", "Brand": "Dettol", "Protection": "Antibacterial"}),
+        images=json.dumps(["https://i.chaldn.com/_mpimage/dettol-original-germ-defence-soap-100-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D179247&q=best&v=1&m=400"]),
         stock_indicator_type="in_stock",
-        stock_quantity=50,
-        is_featured=True,
-        rating_avg=4.9,
-        reviews_count=15
+        stock_quantity=140,
+        is_featured=False,
+        is_flash_sale=False,
+        rating_avg=4.8,
+        reviews_count=16,
+        created_at=seed_now - datetime.timedelta(days=30)
     )
 
     p7 = models.Product(
         name="SuShop Everyday Organic Cotton Polo Shirt",
-        slug="doorbaz-organic-cotton-polo-shirt",  # keep slug for test compatibility
+        slug="doorbaz-organic-cotton-polo-shirt",
         sku="SU-POLO-007",
         category_id=cat_fashion.id,
-        brand_id=brands[0].id,
+        brand_id=brand_by_slug["sushop-fresh"],
         base_price=650.0,
         cost_price=350.0,
         sale_price=550.0,
         short_description="Breathable 100% combed organic ring-spun cotton pique polo for comfort and smart casual wear.",
         description="<p>Tailored fit with ribbed collar, double-needle stitching, and durable mother-of-pearl buttons.</p>",
         technical_specs=json.dumps({"Material": "100% Combed Cotton", "GSM": "220 GSM", "Care": "Machine wash cold"}),
-        images=json.dumps([
-            "https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=600&auto=format&fit=crop&q=80",
-            "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=600&auto=format&fit=crop&q=80"
-        ]),
+        images=json.dumps(["https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=600&auto=format&fit=crop&q=80"]),
         stock_indicator_type="in_stock",
         stock_quantity=40,
+        is_featured=False,
+        is_flash_sale=False,
         rating_avg=4.6,
-        reviews_count=11
+        reviews_count=3,
+        created_at=seed_now - datetime.timedelta(days=45)
     )
 
-    db.add_all([p1, p2, p3, p4, p5, p6, p7])
+    extra_catalog_specs = [
+        ("Pran Frooto Mango Fruit Drink (1 Ltr)", "pran-frooto-mango-drink-1l", "SU-BEV-008", "beverages", "pran", 80.0, 62.0, 68.0, "Rich mango pulp fruit drink crafted from sun-ripened Bangladeshi mangoes.", "https://i.chaldn.com/_mpimage/pran-frooto-mango-fruit-drink-1-ltr?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D135902&q=best&v=1&m=400", 120, False, True, 15.0, 4.7, 38, 10),
+        ("Nestlé Maggi 2-Minute Masala Noodles (8 Pack)", "maggi-2-minute-masala-noodles-8pack", "SU-NOD-009", "grocery", "nestle", 190.0, 148.0, 160.0, "Classic savory masala instant noodles ready in 2 minutes for quick family snacks.", "https://i.chaldn.com/_mpimage/nestle-maggi-2-minute-masala-instant-noodles-8-pack?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D153591&q=best&v=1&m=400", 95, False, True, 16.0, 4.8, 52, 10),
+        ("Harpic Liquid Toilet Cleaner Original (750 ml)", "harpic-liquid-toilet-cleaner-750ml", "SU-CLN-010", "household", "reckitt", 210.0, 165.0, 175.0, "Powerful disinfectant formula that removes tough stains and kills 99.9% germs.", "https://i.chaldn.com/_mpimage/harpic-liquid-toilet-cleaner-original-750-ml?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D169613&q=best&v=1&m=400", 70, False, True, 17.0, 4.8, 29, 10),
+        ("Tang Orange Instant Drink Powder Jar (750 gm)", "tang-orange-drink-jar-750g", "SU-TNG-011", "beverages", "tang", 780.0, 640.0, 690.0, "Refreshing orange instant drink mix fortified with Vitamin C.", "https://i.chaldn.com/_mpimage/tang-orange-flavoured-instant-drink-powder-jar-750-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D157572&q=best&v=1&m=400", 48, False, True, 12.0, 4.9, 41, 10),
+        ("Aarong Dairy Pure Ghee (200 gm)", "aarong-dairy-pure-ghee-200g", "SU-GHE-012", "milk-butter-cheese", "aarong-dairy", 390.0, 330.0, None, "Rich golden aromatic pure cow milk ghee for biryani, pulao, and festive sweets.", "https://i.chaldn.com/_mpimage/aarong-dairy-pure-ghee-200-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D26926&q=low&v=1&m=400", 55, False, False, 0.0, 4.9, 9, 0),
+        ("Fresh Instant Full Cream Milk Powder (500 gm)", "fresh-full-cream-milk-powder-500g", "SU-DRY-013", "dairy-breakfast", "fresh", 480.0, 410.0, None, "Instant dissolving full cream milk powder rich in calcium and essential protein.", "https://i.chaldn.com/_mpimage/fresh-instant-full-cream-milk-powder-500-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D126002&q=best&v=1&m=400", 65, False, False, 0.0, 4.7, 7, 1),
+        ("Pran Tomato Ketchup (340 gm)", "pran-tomato-ketchup-340g", "SU-SAU-014", "grocery", "pran", 125.0, 98.0, None, "Thick, tangy-sweet tomato ketchup made from sun-ripened red tomatoes.", "https://i.chaldn.com/_mpimage/pran-tomato-ketchup-340-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D136083&q=best&v=1&m=400", 90, False, False, 0.0, 4.8, 11, 1),
+        ("Johnson's Baby Lotion Milk + Rice (100 ml)", "johnsons-baby-lotion-milk-rice-100ml", "SU-BAB-015", "baby-care", "johnsons-baby", 177.0, 140.0, None, "Clinically mild baby lotion enriched with milk proteins and rice nutrients.", "https://i.chaldn.com/_mpimage/johnsons-baby-lotion-milk-rice-100-ml?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D129604&q=best&v=1&m=400", 42, False, False, 0.0, 4.9, 8, 2),
+        ("Sunsilk Soft & Smooth Shampoo (300 ml)", "sunsilk-soft-smooth-shampoo-300ml", "SU-PER-016", "personal-care", "unilever", 420.0, 330.0, 365.0, "Infused with 5 natural oils for silky, manageable, frizz-free hair.", "https://i.chaldn.com/_mpimage/sunsilk-soft-smooth-shampoo-300-ml?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D135683&q=best&v=1&m=400", 50, False, False, 0.0, 4.7, 10, 2),
+        ("Radhuni Cumin (Jira) Powder (200 gm)", "radhuni-cumin-jira-powder-200g", "SU-SPC-017", "grocery", "radhuni", 310.0, 260.0, None, "Finely ground aromatic roasted cumin spice packed hygienically for rich curries.", "https://i.chaldn.com/_mpimage/radhuni-cumin-jira-powder-200-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D132896&q=best&v=1&m=400", 75, False, False, 0.0, 4.8, 6, 3),
+        ("ACI Pure Salt (1 kg)", "aci-pure-salt-1kg", "SU-SLT-018", "grocery", "aci-pure", 42.0, 32.0, None, "Vacuum-evaporated iodized crystal pure salt for daily family cooking.", "https://i.chaldn.com/_mpimage/aci-pure-salt-1-kg?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D47100&q=best&v=1&m=400", 250, False, False, 0.0, 4.9, 142, 20),
+        ("Rupchanda Fortified Soyabean Oil (5 Ltr)", "rupchanda-fortified-soyabean-oil-5l", "SU-OIL-019", "grocery", "rupchanda", 975.0, 890.0, None, "Vitamin A fortified triple-refined soyabean cooking oil for light, healthy meals.", "https://i.chaldn.com/_mpimage/rupchanda-fortified-soyabean-oil-5-ltr?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D182966&q=best&v=1&m=400", 85, False, False, 0.0, 4.9, 128, 20),
+        ("Fresh Flour (Atta) (2 kg)", "fresh-flour-atta-2kg", "SU-FLR-020", "rice-grains", "fresh", 135.0, 112.0, None, "Whole wheat stone-milled atta for soft, fluffy chapatis and parathas.", "https://i.chaldn.com/_mpimage/fresh-flour-atta-2-kg?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D97220&q=best&v=1&m=400", 140, False, False, 0.0, 4.8, 104, 20),
+        ("Vim Dishwashing Liquid (475 ml)", "vim-dishwashing-liquid-475ml", "SU-VIM-021", "household", "unilever", 130.0, 102.0, None, "Concentrated power of 100 lemons cuts tough grease effortlessly on utensils.", "https://i.chaldn.com/_mpimage/vim-dishwashing-liquid-475-ml?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D166720&q=best&v=1&m=400", 110, False, False, 0.0, 4.9, 98, 20),
+        ("Deshi Peyaj / Local Onion (1 kg)", "deshi-peyaj-local-onion-1kg", "SU-VEG-022", "farm-vegetables", "sushop-fresh", 45.0, 32.0, 40.0, "Freshly harvested aromatic local onions sorted cleanly for everyday cooking.", "https://i.chaldn.com/_mpimage/deshi-peyaj-local-onion-50-gm-1-kg?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D52358&q=low&v=1&m=400", 200, False, False, 0.0, 4.7, 92, 20),
+        ("Ispahani Mirzapore Best Leaf Tea (200 gm)", "ispahani-mirzapore-best-leaf-tea-200g", "SU-TEA-023", "beverages", "ispahani", 125.0, 98.0, None, "Fine Sylheti tea leaves blended for brisk color, rich aroma, and lively taste.", "https://i.chaldn.com/_mpimage/ispahani-mirzapore-best-leaf-tea-200-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D129554&q=best&v=1&m=400", 115, True, False, 0.0, 4.9, 36, 15),
+        ("Radhuni Turmeric (Holud) Powder (500 gm)", "radhuni-turmeric-holud-powder-500g", "SU-SPC-024", "grocery", "radhuni", 335.0, 275.0, None, "Vibrant golden pure turmeric powder free from artificial colors or fillers.", "https://i.chaldn.com/_mpimage/radhuni-turmeric-holud-powder-500-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D132552&q=best&v=1&m=400", 88, True, False, 0.0, 4.9, 28, 15),
+        ("Radhuni Chilli (Morich) Powder (200 gm)", "radhuni-chilli-morich-powder-200g", "SU-SPC-025", "grocery", "radhuni", 140.0, 112.0, None, "Sun-dried red chilli powder delivering balanced heat and deep crimson color.", "https://i.chaldn.com/_mpimage/radhuni-chilli-morich-powder-200-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D132510&q=best&v=1&m=400", 94, True, False, 0.0, 4.8, 31, 15),
+        ("Dano Power Full Cream Milk Powder (500 gm)", "dano-power-full-cream-milk-powder-500g", "SU-MIL-026", "dairy-breakfast", "dano", 480.0, 415.0, None, "Danish-quality full cream milk powder rich in protein, calcium, and vitamins.", "https://i.chaldn.com/_mpimage/dano-power-full-cream-milk-powder-500-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D187004&q=best&v=1&m=400", 72, True, False, 0.0, 4.8, 25, 15),
+        ("Pran Chinigura Aromatic Rice (5 kg)", "pran-chinigura-aromatic-rice-5kg", "SU-RICE-027", "rice-grains", "pran", 890.0, 780.0, 850.0, "Fragrant short-grain aromatic Chinigura rice ideal for biryani, khichuri, and polao.", "https://i.chaldn.com/_mpimage/pran-chinigura-aromatic-rice-5-kg?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D108115&q=best&v=1&m=400", 60, False, False, 0.0, 4.8, 19, 28),
+        ("Fresh Refined Sugar (1 kg)", "fresh-refined-sugar-1kg", "SU-SUG-028", "grocery", "fresh", 110.0, 92.0, None, "Sparkling white sulfur-free refined cane sugar crystals packed hygienically.", "https://i.chaldn.com/_mpimage/fresh-refined-sugar-1-kg?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D113128&q=best&v=1&m=400", 180, False, False, 0.0, 4.7, 21, 27),
+        ("Lifebuoy Soap Bar Total (90 gm)", "lifebuoy-soap-bar-total-90g", "SU-PER-029", "personal-care", "unilever", 55.0, 42.0, None, "Classic red Lifebuoy Total bathing bar with active silver formula.", "https://i.chaldn.com/_mpimage/lifebuoy-soap-bar-total-90-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D177009&q=best&v=1&m=400", 160, False, False, 0.0, 4.7, 18, 29),
+        ("Olympic Energy Plus Biscuits (185 gm)", "olympic-energy-plus-biscuits-185g", "SU-SNK-030", "dairy-breakfast", "olympic", 50.0, 38.0, None, "Crispy glucose biscuits loved across Bangladesh for tea-time snacking.", "https://i.chaldn.com/_mpimage/olympic-energy-plus-biscuits-185-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D183193&q=best&v=1&m=400", 130, False, False, 0.0, 4.8, 14, 26),
+        ("Red Tomato (500 gm)", "red-tomato-500g", "SU-VEG-031", "farm-vegetables", "sushop-fresh", 99.0, 70.0, None, "Plump, juicy farm-fresh red tomatoes ideal for curries, salads, and sauces.", "https://i.chaldn.com/_mpimage/red-tomato-25-gm-500-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D64361&q=best&v=1&m=400", 90, False, False, 0.0, 4.6, 12, 25),
+        ("Potato Regular (1 kg)", "potato-regular-1kg", "SU-VEG-032", "farm-vegetables", "sushop-fresh", 29.0, 20.0, None, "Fresh soil-cleaned medium potatoes for everyday curries, bhaji, and fries.", "https://i.chaldn.com/_mpimage/potato-regular-50-gm-1-kg?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D164304&q=best&v=1&m=400", 220, False, False, 0.0, 4.7, 17, 25),
+        ("Banana Chompa (4 pcs)", "banana-chompa-4pcs", "SU-FRT-033", "fresh-fruits", "sushop-fresh", 29.0, 20.0, None, "Sweet, naturally ripened Chompa bananas rich in potassium and natural energy.", "https://i.chaldn.com/_mpimage/banana-chompa-ready-to-eat-4-pcs?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D116416&q=best&v=1&m=400", 110, False, False, 0.0, 4.8, 15, 24),
+        ("Standard Horlicks Health Drink Jar (250 gm)", "horlicks-health-drink-jar-250g", "SU-BEV-034", "beverages", "horlicks", 320.0, 265.0, None, "Clinically proven malted nutrition drink with 23 vital nutrients.", "https://i.chaldn.com/_mpimage/standard-horlicks-health-and-nutrition-drink-jar-250-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D163368&q=best&v=1&m=400", 65, False, False, 0.0, 4.8, 13, 24),
+        ("Pepsodent Toothpaste Germi Check (85 gm)", "pepsodent-germi-check-85g", "SU-PER-035", "personal-care", "unilever", 95.0, 75.0, None, "CPC & dual-action cavity protection toothpaste for 12-hour germ defence.", "https://i.chaldn.com/_mpimage/pepsodent-toothpaste-germi-check-85-gm?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D155624&q=best&v=1&m=400", 140, False, False, 0.0, 4.7, 11, 23),
+        ("Surf Excel Washing Powder (1 kg)", "surf-excel-washing-powder-1kg", "SU-CLN-036", "household", "unilever", 240.0, 195.0, None, "Quick-wash stain removal detergent powder gentle on fabric colors.", "https://i.chaldn.com/_mpimage/surf-excel-washing-powder-1-kg?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D177867&q=best&v=1&m=400", 85, False, False, 0.0, 4.8, 20, 23),
+        ("ACI Savlon Antiseptic Liquid (56 ml)", "aci-savlon-antiseptic-liquid-56ml", "SU-HYG-037", "household", "aci-pure", 45.0, 35.0, None, "Gentle, non-stinging first-aid antiseptic liquid for cuts and household hygiene.", "https://i.chaldn.com/_mpimage/aci-savlon-antiseptic-liquid-56-ml?src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D181711&q=best&v=1&m=400", 150, False, False, 0.0, 4.8, 15, 22),
+    ]
+
+    extra_products = [
+        models.Product(
+            name=n, slug=sl, sku=sk, category_id=cat_by_slug[cs], brand_id=brand_by_slug[bs],
+            base_price=bp, cost_price=cp, sale_price=sp, short_description=sd,
+            description=f"<p>{sd}</p>",
+            images=json.dumps([img]),
+            stock_indicator_type="in_stock", stock_quantity=st, safety_stock_threshold=10,
+            is_featured=ft, is_flash_sale=fl, flash_sale_discount_pct=fl_pct,
+            rating_avg=rt, reviews_count=rv, is_active=True,
+            created_at=seed_now - datetime.timedelta(days=days_ago)
+        )
+        for (n, sl, sk, cs, bs, bp, cp, sp, sd, img, st, ft, fl, fl_pct, rt, rv, days_ago) in extra_catalog_specs
+    ]
+
+    db.add_all([p1, p2, p3, p4, p5, p6, p7] + extra_products)
     db.flush()
 
     # Cross-sells & Upsells relationships
@@ -609,7 +674,7 @@ def seed_database(db: Session):
         models.ContentPage(
             slug="about-us",
             title="About SuShop Supershop",
-            content="""<h2>Empowering Everyday Living</h2><p>SuShop was founded with a mission to bring fresh, authentic, high-quality groceries and everyday household essentials straight to your doorstep at competitive prices.</p><p>With hyper-local cold-chain distribution centers, smart order allocation algorithms, and dedicated logistics, we ensure your family receives the finest food and lifestyle products without delay.</p>""",
+            content="""<h2>How SuShop Supershop Started</h2><p>SuShop Supershop began with a simple goal: removing the friction of traffic, crowded aisles, and uncertain freshness from daily grocery shopping by connecting farm-fresh produce and trusted brands directly with families through temperature-controlled fulfillment hubs in Dhaka and Chattogram.</p><h2>What SuShop Supershop Is</h2><p>SuShop Supershop is your one-stop online destination for fresh fruits and vegetables, pasteurized dairy, grains, spices, beverages, personal care, baby care, and household cleaning supplies backed by transparent BDT pricing, fast delivery, and a 7-day return guarantee.</p><h2>How to Order</h2><ul><li><strong>1. Browse or Search:</strong> Find everyday items using the Category Slider, top search bar, or Products filters.</li><li><strong>2. Add to Cart:</strong> Hover any product card and click Add to Cart, or select quantity on a product page.</li><li><strong>3. Express Checkout:</strong> Enter your address and pay via Cash on Delivery, bKash, Nagad, Rocket, Cards, or BNPL (free delivery on orders of ৳1,000+, ৳60 standard below).</li><li><strong>4. Track Delivery:</strong> Follow live fulfillment stages inside My Orders &amp; Tracking.</li></ul><h2>How to Use This Website</h2><p>Use search autocomplete and catalog filters to find products fast, save favorites to your Wishlist, adjust quantities inside the Mini Cart drawer, and visit Contact Us &amp; FAQ or Store Locator whenever you need help.</p>""",
             meta_title="About Us - SuShop"
         )
     ]

@@ -10,10 +10,10 @@ router = APIRouter(prefix="/api/settings", tags=["Settings, Payment, Shipping & 
 DEFAULT_STORE_SETTINGS = {
     "store_name": "SuShop Supershop",
     "store_tagline": "Fresh Groceries & Everyday Essentials Delivered in Minutes",
-    "logo_url": "https://images.unsplash.com/photo-1542838132-92c53300491e?w=120",
+    "logo_url": "/images/sushop-logo.png",
     "support_phone": "+880 9610-SUSHOP",
     "support_email": "support@sushop.com",
-    "business_address": "House 45, Road 11, Block H, Banani, Dhaka-1213",
+    "business_address": "Plot 24, Road 11, Banani, Dhaka-1213",
     "trade_license": "TRAD/DSCC/019284/2026",
     
     # Currency & Regional

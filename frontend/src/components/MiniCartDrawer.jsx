@@ -62,11 +62,11 @@ export default function MiniCartDrawer({ onNavigate }) {
           <div className="p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
             <div className="flex items-center gap-2">
               <ShoppingBag className="w-5 h-5 text-emerald-600" />
-              <h2 className="text-base font-bold text-slate-900">Your Basket ({items.length} items)</h2>
+              <h2 className="text-base font-bold text-[#252B2A]">Your Basket ({items.length} items)</h2>
             </div>
             <button
               onClick={() => setIsMiniCartOpen(false)}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200 transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-[#858E8B] hover:text-[#37413F] hover:bg-slate-200 transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -111,11 +111,11 @@ export default function MiniCartDrawer({ onNavigate }) {
           <div className="flex-1 overflow-y-auto p-4 divide-y divide-slate-100">
             {items.length === 0 ? (
               <div className="py-16 text-center">
-                <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-3 text-slate-400">
+                <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-3 text-[#858E8B]">
                   <ShoppingBag className="w-8 h-8" />
                 </div>
-                <h3 className="text-sm font-bold text-slate-800">Your basket is empty</h3>
-                <p className="text-xs text-slate-500 mt-1 max-w-xs mx-auto">
+                <h3 className="text-sm font-bold text-[#37413F]">Your basket is empty</h3>
+                <p className="text-xs text-[#5F6967] mt-1 max-w-xs mx-auto">
                   Explore fresh organic produce, daily milk, pantry goods, and flash sale deals!
                 </p>
                 <button
@@ -131,13 +131,14 @@ export default function MiniCartDrawer({ onNavigate }) {
                   <img
                     src={item.image || 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=100'}
                     alt={item.name}
-                    className="w-16 h-16 rounded-xl object-cover bg-slate-100 border border-slate-200 shrink-0"
+                    referrerPolicy="no-referrer"
+                    className="w-16 h-16 rounded-xl object-contain bg-white p-1 border border-slate-200 shrink-0"
                   />
                   <div className="flex-1 min-w-0">
-                    <h4 className="text-xs font-bold text-slate-900 line-clamp-1">{item.name}</h4>
-                    <p className="text-[11px] text-slate-500 mt-0.5">SKU: {item.sku}</p>
+                    <h4 className="text-xs font-bold text-[#37413F] line-clamp-1">{item.name}</h4>
+                    <p className="text-[11px] text-[#858E8B] mt-0.5">SKU: {item.sku}</p>
                     {item.variant_details && (
-                      <span className="inline-block text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-medium mt-0.5">
+                      <span className="inline-block text-[10px] bg-slate-100 text-[#5F6967] px-1.5 py-0.5 rounded font-medium mt-0.5">
                         {item.variant_details}
                       </span>
                     )}
@@ -151,7 +152,7 @@ export default function MiniCartDrawer({ onNavigate }) {
                             const newV = item.all_variants.find(v => v.id === parseInt(e.target.value));
                             if (newV) modifyVariant(item.product_id, item.variant_id, newV);
                           }}
-                          className="text-[10px] bg-slate-50 border border-slate-300 rounded px-1.5 py-0.5 text-slate-700 outline-none"
+                          className="text-[10px] bg-slate-50 border border-slate-300 rounded px-1.5 py-0.5 text-[#37413F] outline-none"
                         >
                           {item.all_variants.map(v => (
                             <option key={v.id} value={v.id}>
@@ -166,26 +167,26 @@ export default function MiniCartDrawer({ onNavigate }) {
                       <div className="flex items-center border border-slate-200 rounded-lg overflow-hidden bg-slate-50">
                         <button
                           onClick={() => updateQuantity(item.product_id, item.variant_id, item.quantity - 1)}
-                          className="p-1 hover:bg-slate-200 text-slate-600 transition-colors cursor-pointer"
+                          className="p-1 hover:bg-slate-200 text-[#5F6967] transition-colors cursor-pointer"
                         >
                           <Minus className="w-3 h-3" />
                         </button>
-                        <span className="px-2 text-xs font-bold text-slate-800">{item.quantity}</span>
+                        <span className="px-2 text-xs font-bold text-[#37413F]">{item.quantity}</span>
                         <button
                           onClick={() => updateQuantity(item.product_id, item.variant_id, item.quantity + 1)}
-                          className="p-1 hover:bg-slate-200 text-slate-600 transition-colors cursor-pointer"
+                          className="p-1 hover:bg-slate-200 text-[#5F6967] transition-colors cursor-pointer"
                         >
                           <Plus className="w-3 h-3" />
                         </button>
                       </div>
                       <div className="text-right">
-                        <span className="text-xs font-black text-slate-900">
+                        <span className="text-xs font-black text-[#252B2A]">
                           ৳{(item.price * item.quantity).toFixed(0)}
                         </span>
                       </div>
                       <button
                         onClick={() => removeItem(item.product_id, item.variant_id)}
-                        className="text-slate-400 hover:text-rose-600 p-1 transition-colors cursor-pointer"
+                        className="text-[#858E8B] hover:text-rose-600 p-1 transition-colors cursor-pointer"
                         title="Remove"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -208,16 +209,16 @@ export default function MiniCartDrawer({ onNavigate }) {
                     placeholder="Coupon code (e.g. WELCOME10)"
                     value={couponInput}
                     onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-                    className="w-full bg-white border border-slate-300 pl-8 pr-3 py-1.5 rounded-lg text-xs outline-none focus:border-emerald-500 uppercase font-semibold text-slate-800"
+                    className="w-full bg-white border border-slate-300 pl-8 pr-3 py-1.5 rounded-lg text-xs outline-none focus:border-emerald-500 uppercase font-semibold text-[#252B2A] placeholder:text-[#9AA3A0]"
                   />
-                  <Tag className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
+                  <Tag className="w-3.5 h-3.5 text-[#858E8B] absolute left-2.5 top-2.5" />
                 </div>
                 <button
                   type="submit"
                   disabled={applying || !couponInput.trim()}
-                  className="bg-slate-800 hover:bg-slate-900 disabled:opacity-50 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+                  className="bg-[#37413F] hover:bg-[#252B2A] disabled:opacity-50 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
                 >
-                  {applying ? 'Applying...' : 'Apply'}
+                  {applying ? '...' : 'Apply'}
                 </button>
               </form>
 
@@ -234,10 +235,10 @@ export default function MiniCartDrawer({ onNavigate }) {
               )}
 
               {/* Order breakdown */}
-              <div className="space-y-1.5 text-xs text-slate-600 pt-1">
+              <div className="space-y-1.5 text-xs text-[#5F6967] pt-1">
                 <div className="flex justify-between">
                   <span>Subtotal</span>
-                  <span className="font-semibold text-slate-800">৳{subtotal.toFixed(2)}</span>
+                  <span className="font-semibold text-[#37413F]">৳{subtotal.toFixed(2)}</span>
                 </div>
                 {discountAmount > 0 && (
                   <div className="flex justify-between text-emerald-700 font-medium">
@@ -247,15 +248,15 @@ export default function MiniCartDrawer({ onNavigate }) {
                 )}
                 <div className="flex justify-between">
                   <span>Delivery Fee</span>
-                  <span className="font-semibold text-slate-800">
+                  <span className="font-semibold text-[#37413F]">
                     {shippingFee === 0 ? <span className="text-emerald-600 font-bold">FREE</span> : `৳${shippingFee.toFixed(2)}`}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span>Govt. VAT (5%)</span>
-                  <span className="font-semibold text-slate-800">৳{taxAmount.toFixed(2)}</span>
+                  <span className="font-semibold text-[#37413F]">৳{taxAmount.toFixed(2)}</span>
                 </div>
-                <div className="flex justify-between text-sm font-black text-slate-900 border-t border-slate-200 pt-1.5">
+                <div className="flex justify-between text-sm font-black text-[#252B2A] border-t border-slate-200 pt-1.5">
                   <span>Estimated Total</span>
                   <span className="text-emerald-700">৳{totalAmount.toFixed(2)}</span>
                 </div>
@@ -278,7 +279,7 @@ export default function MiniCartDrawer({ onNavigate }) {
                   setIsMiniCartOpen(false);
                   onNavigate('cart');
                 }}
-                className="w-full text-center text-xs font-semibold text-slate-600 hover:text-slate-900 py-1"
+                className="w-full text-center text-xs font-semibold text-[#5F6967] hover:text-[#252B2A] py-1"
               >
                 View Full Basket
               </button>

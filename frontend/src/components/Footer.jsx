@@ -9,26 +9,25 @@ export default function Footer({ onNavigate }) {
         <div className="grid grid-cols-2 md:grid-cols-5 gap-6 sm:gap-8 pb-10 border-b border-slate-800">
           {/* Brand info */}
           <div className="col-span-2 md:col-span-2 space-y-3">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center text-white font-black text-lg shadow-sm">
-                S
-              </div>
-              <span className="text-xl font-black text-white tracking-tight">
-                Su<span className="text-emerald-500">Shop</span>
-              </span>
+            <div className="inline-flex items-center bg-[#FAF6EE] px-3 py-2 rounded-xl shadow-xs">
+              <img
+                src="/images/sushop-logo.png"
+                alt="SuShop — Everyday Essentials"
+                className="h-14 w-auto object-contain"
+              />
             </div>
-            <p className="text-xs text-slate-400 leading-relaxed pr-4">
+            <p className="text-xs text-[#9AA3A0] leading-relaxed pr-4">
               SuShop is your premier omnichannel everyday essentials supershop. We deliver fresh organic groceries, farm dairy, household goods, and personal care directly to your doorstep with guaranteed fast fulfillment.
             </p>
-            <div className="text-xs text-slate-400 space-y-1.5 pt-2">
-              <p className="flex items-center gap-2 text-slate-300">
+            <div className="text-xs text-[#9AA3A0] space-y-1.5 pt-2">
+              <p className="flex items-center gap-2 text-slate-200">
                 <Phone className="w-4 h-4 text-emerald-400 shrink-0" /> +880 9610-SUSHOP (9 AM - 11 PM)
               </p>
-              <p className="flex items-center gap-2 text-slate-300">
+              <p className="flex items-center gap-2 text-slate-200">
                 <Mail className="w-4 h-4 text-emerald-400 shrink-0" /> support@sushop.com
               </p>
-              <p className="flex items-center gap-2 text-slate-300">
-                <MapPin className="w-4 h-4 text-emerald-400 shrink-0" /> Banani Mega Central Hub, Road 11, Dhaka-1213
+              <p className="flex items-center gap-2 text-slate-200">
+                <MapPin className="w-4 h-4 text-emerald-400 shrink-0" /> Plot 24, Road 11, Banani, Dhaka-1213
               </p>
             </div>
           </div>
@@ -36,7 +35,7 @@ export default function Footer({ onNavigate }) {
           {/* Catalog Categories */}
           <div>
             <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-3">Popular Aisles</h4>
-            <ul className="space-y-2 text-xs text-slate-400">
+            <ul className="space-y-2 text-xs text-[#9AA3A0]">
               <li>
                 <button onClick={() => onNavigate('plp', { category_id: 1 })} className="hover:text-emerald-400 transition-colors cursor-pointer text-left">
                   Fresh Produce & Fruits
@@ -68,7 +67,7 @@ export default function Footer({ onNavigate }) {
           {/* Legal & Transactional Policies */}
           <div>
             <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-3">Policies & Legal</h4>
-            <ul className="space-y-2 text-xs text-slate-400">
+            <ul className="space-y-2 text-xs text-[#9AA3A0]">
               <li>
                 <button onClick={() => onNavigate('page', { slug: 'return-refund-policy' })} className="hover:text-emerald-400 transition-colors cursor-pointer text-left">
                   Return & Refund Policy (RMA)
@@ -95,7 +94,7 @@ export default function Footer({ onNavigate }) {
           {/* Corporate & Support */}
           <div>
             <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-3">Customer Support</h4>
-            <ul className="space-y-2 text-xs text-slate-400">
+            <ul className="space-y-2 text-xs text-[#9AA3A0]">
               <li>
                 <button onClick={() => onNavigate('page', { slug: 'about-us' })} className="hover:text-emerald-400 transition-colors cursor-pointer text-left">
                   About SuShop
@@ -121,14 +120,14 @@ export default function Footer({ onNavigate }) {
         </div>
 
         {/* Bottom Bar: Copyright & Styled Payment Method Logos/Badges */}
-        <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#9AA3A0]">
           <div className="flex items-center gap-3 flex-wrap justify-center md:justify-start">
             <p>© 2026 SuShop Everyday Essentials Platform. All rights reserved.</p>
           </div>
 
           {/* 10. Official Payment Method Logos (bKash, Nagad, Rocket, Visa, Mastercard, COD) */}
           <div className="flex items-center gap-2.5 flex-wrap justify-center">
-            <span className="text-[11px] font-semibold text-slate-400 mr-1">Accepted Payments:</span>
+            <span className="text-[11px] font-semibold text-[#9AA3A0] mr-1">Accepted Payments:</span>
 
             {/* bKash Official Logo */}
             <div className="bg-white border border-slate-700/80 px-2.5 py-1 rounded-md shadow-xs hover:border-[#E2136E] transition-all flex items-center justify-center h-8" title="bKash">
@@ -164,13 +163,13 @@ export default function Footer({ onNavigate }) {
             </div>
 
             {/* Cash on Delivery (COD) Official Icon */}
-            <div className="flex items-center gap-1.5 bg-white border border-slate-700/80 px-2.5 py-1 rounded-md shadow-xs hover:border-emerald-500 transition-all text-slate-800 h-8" title="Cash on Delivery">
+            <div className="flex items-center gap-1.5 bg-white border border-slate-700/80 px-2.5 py-1 rounded-md shadow-xs hover:border-emerald-500 transition-all text-[#37413F] h-8" title="Cash on Delivery">
               <svg className="w-4 h-4 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="2" y="6" width="20" height="12" rx="2" />
                 <circle cx="12" cy="12" r="2" />
                 <path d="M6 12h.01M18 12h.01" />
               </svg>
-              <span className="text-xs font-bold text-slate-800 tracking-tight">COD</span>
+              <span className="text-xs font-bold text-[#37413F] tracking-tight">COD</span>
             </div>
           </div>
         </div>
